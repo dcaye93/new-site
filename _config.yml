@@ -3,7 +3,7 @@ title: Denver T. Cayetano
 tagline: Forest ecology · Belize
 description: Denver T. Cayetano is a forest ecologist from Belize who studies how logging, hurricanes and lianas change tropical forests.
 url: "https://dcaye93.github.io"
-baseurl: ""          # leave empty for dcaye93.github.io. For a test repo called new-site, use "/new-site"
+baseurl: "/new-site"          # leave empty for dcaye93.github.io. For a test repo called new-site, use "/new-site"
 lang: en
 
 author:
