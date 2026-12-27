@@ -1,12 +1,12 @@
 header:
   logo: ""
-  tagline: Forestry | Forest ecology | Belize
+  tagline: Forestry | Forest ecology | Conservation Science | Belize
 home:
   role: Scientific Program Manager, Sustainable Landscapes Program
   place: University of Belize Environmental Research Institute
   intro: "[Your words: introduce yourself and your research in two or three sentences]"
   photo: /assets/img/portrait.jpg
-  photo_alt: Denver Cayetano smiling in an autumn forest
+  photo_alt: Denver Cayetano
 research:
   intro: >-
     [Your words: the logic behind the threads, and what ties your research
