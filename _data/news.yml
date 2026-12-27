@@ -1,0 +1,11 @@
+# News on the homepage, newest first. The homepage shows the first three.
+items:
+- date: Dec 2026
+  text: Liana resprouting study (28 species) under revision at Biotropica
+  link: /research/lianas/
+- date: Sep 2026
+  text: Surveyed trees across three habitats in the Deep River Forest Reserve
+  link: /research/
+- date: Jul 2026
+  text: Started as Scientific Program Manager at UB-ERI
+  link: /about/

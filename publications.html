@@ -1,0 +1,31 @@
+---
+layout: default
+nav: publications
+title: Publications
+permalink: /publications/
+description: Papers, preprints and work in progress by Denver T. Cayetano.
+---
+<section class="wrap page-top">
+<p class="eyebrow">Publications</p>
+<h1>Publications</h1>
+<p class="lead">Every paper, whether or not it belongs to a research thread. Each one links to the published version.</p>
+</section>
+{% assign articles = site.papers | where: "kind", "article" | sort: "month" | reverse %}
+{% assign preprints = site.papers | where: "kind", "preprint" | sort: "month" | reverse %}
+<section class="wrap">
+<h2>Journal papers</h2>
+<ul class="papers">{% for p in articles %}{% include paper.html %}{% endfor %}</ul>
+</section>
+{% if preprints.size > 0 %}
+<section class="wrap block">
+<h2>Preprints</h2>
+<p class="lead small">Not yet peer reviewed.</p>
+<ul class="papers">{% for p in preprints %}{% include paper.html %}{% endfor %}</ul>
+</section>
+{% endif %}
+{% if site.data.pipeline.items.size > 0 %}
+<section class="wrap block">
+<h2>In the pipeline</h2>
+<ul class="papers">{% for p in site.data.pipeline.items %}<li><div class="grow"><h3>{{ p.title }}</h3></div><div class="side"><span class="chip">{{ p.status }}</span><span class="muted">{{ p.topic }}</span></div></li>{% endfor %}</ul>
+</section>
+{% endif %}

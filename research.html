@@ -1,0 +1,56 @@
+---
+layout: default
+nav: research
+title: Research
+permalink: /research/
+description: The research threads and emerging topics Denver T. Cayetano is working on.
+lead: "My work comes back to one question: what helps trees grow and survive disturbance, and how can we manage forests better? The threads below grow and change as I add new studies."
+---
+<section class="wrap page-top">
+<p class="eyebrow">Research</p>
+<h1>Research threads</h1>
+<p class="lead">{{ page.lead }}</p>
+<ol class="steps">
+<li><strong>A thread is one long question</strong>Each follows one part of my research over many years.</li>
+<li><strong>Studies join as they happen</strong>New papers, datasets and field seasons are added to the thread they answer.</li>
+<li><strong>Emerging work can grow up</strong>A topic becomes an established thread once it has several published studies.</li>
+</ol>
+</section>
+
+{% assign established = site.threads | where: "stage", "established" | sort: "order" %}
+<section class="wrap block">
+<p class="eyebrow">Several published studies</p>
+<div class="heading"><h2>Established threads</h2><span class="key"><i class="dot"></i> Published <i class="dot open"></i> In progress</span></div>
+<div class="stack">
+{% for t in established %}
+{% assign published = 0 %}{% for p in site.papers %}{% if p.kind == "article" and p.threads contains t.key %}{% assign published = published | plus: 1 %}{% endif %}{% endfor %}
+{% assign underway = t.history | where: "state", "progress" %}
+<a class="card row" href="{{ t.url | relative_url }}">
+<img src="{{ t.thumb | relative_url }}" alt="" loading="lazy">
+<span class="grow"><strong class="title">{{ t.list_title }}</strong><span class="muted">{{ t.question }}</span></span>
+<span class="side">
+<span class="muted">{{ published }} paper{% if published != 1 %}s{% endif %}{% if underway.size > 0 %} · {{ underway.size }} underway{% endif %}</span>
+<span class="dots" aria-hidden="true">{% for i in (1..published) %}<i class="dot"></i>{% endfor %}{% for u in underway %}<i class="dot open"></i>{% endfor %}</span>
+<span><b>Latest:</b> {{ t.latest }}</span>
+<span class="go">Open thread →</span>
+</span>
+</a>
+{% endfor %}
+<a class="tinted row-link" href="{{ '/evidence/' | relative_url }}"><span><strong class="title">What the evidence says</strong><span class="muted">The main findings from every thread in one table, each linked to its paper.</span></span><span class="go">See all findings →</span></a>
+</div>
+</section>
+
+<section class="wrap block">
+<p class="eyebrow">Early days</p>
+<h2>Emerging work</h2>
+<p class="lead small">Questions I'm building evidence on. Most have data or a manuscript underway, and few published results yet.</p>
+<ul class="topics">
+{% assign emerging = site.threads | where: "stage", "emerging" | sort: "order" %}
+{% for t in emerging %}
+<li><h3>{{ t.short_title }}</h3><p>{{ t.summary }}</p><p class="ink">{{ t.latest }} <a class="go" href="{{ t.url | relative_url }}">See the page →</a></p></li>
+{% endfor %}
+{% for t in site.data.emerging.topics %}
+<li><h3>{{ t.title }}</h3><p>{{ t.question }}</p><div class="ink">{{ t.so_far | markdownify }}</div></li>
+{% endfor %}
+</ul>
+</section>

@@ -1,0 +1,15 @@
+---
+layout: default
+nav: blog
+title: Blog
+permalink: /blog/
+description: Field notes and reflections by Denver T. Cayetano.
+---
+<section class="wrap page-top">
+<p class="eyebrow">Blog</p>
+<h1>Field notes</h1>
+<p class="lead">Reflections on fieldwork, conservation and forest science in Belize and beyond.</p>
+</section>
+<section class="wrap">
+{% for post in site.posts %}{% include post-row.html %}{% else %}<p>The first post is on its way.</p>{% endfor %}
+</section>

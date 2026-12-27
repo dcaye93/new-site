@@ -1,0 +1,36 @@
+---
+layout: default
+nav: research
+title: What the evidence says
+permalink: /evidence/
+description: The main findings from Denver T. Cayetano's papers in one table, each linked to its source.
+---
+<section class="wrap page-top">
+<p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / Key findings</p>
+<h1>What the evidence says</h1>
+<p class="lead">The main results from my papers in one place, each linked to its source.</p>
+</section>
+<section class="wrap">
+{% assign topics = site.data.findings.rows | map: "topic" | uniq %}
+<div class="tools">
+<div class="filters" role="group" aria-label="Filter by topic" hidden>
+<button type="button" aria-pressed="true" data-topic="">All</button>
+{% for t in topics %}<button type="button" aria-pressed="false" data-topic="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+<label class="search" hidden>Search findings<input type="search" id="find" placeholder="Try ‘cyclones’"></label>
+</div>
+<p id="shown" class="muted" aria-live="polite"></p>
+<div class="card table">
+<table>
+<caption class="sr">Key findings</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Topic</th><th scope="col">Result</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for r in site.data.findings.rows %}
+<tr data-topic="{{ r.topic }}"><th scope="row">{{ r.finding }}</th><td class="topic">{{ r.topic }}</td><td class="result"><strong>{{ r.result }}</strong>{{ r.detail }}</td><td class="source"><a href="{{ r.link }}">{{ r.source }}</a></td><td class="status"><span class="chip{% if r.status == 'Published' %} green{% endif %}">{{ r.status }}</span></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="muted">1 Gt is one billion tonnes.</p>
+</section>
+<script src="{{ '/assets/js/evidence.js' | relative_url }}"></script>

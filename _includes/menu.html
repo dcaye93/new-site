@@ -1,0 +1,6 @@
+<a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
+<a href="{{ '/research/' | relative_url }}"{% if page.nav == 'research' or page.collection == 'threads' %} aria-current="true"{% endif %}>Research</a>
+<a href="{{ '/publications/' | relative_url }}"{% if page.nav == 'publications' %} aria-current="page"{% endif %}>Publications</a>
+{% if site.posts.size > 0 %}<a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' or page.collection == 'posts' %} aria-current="true"{% endif %}>Blog</a>{% endif %}
+<a class="cta" href="{{ '/about/#contact' | relative_url }}">Get in touch</a>

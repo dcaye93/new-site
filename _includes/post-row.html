@@ -1,0 +1,5 @@
+<a class="line-item" href="{{ post.url | relative_url }}">
+<span class="when">{{ post.date | date: "%b %Y" }}</span>
+<span class="grow"><strong>{{ post.title }}</strong><span>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 30 }}</span></span>
+<span class="go">Read →</span>
+</a>

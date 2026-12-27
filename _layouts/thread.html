@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{% assign published = 0 %}{% assign first_year = 9999 %}
+{% for p in site.papers %}{% if p.kind == "article" and p.threads contains page.key %}{% assign published = published | plus: 1 %}{% if p.year < first_year %}{% assign first_year = p.year %}{% endif %}{% endif %}{% endfor %}
+<section class="wrap hero">
+<div class="grow">
+<p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / {{ page.short_title }}</p>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.question }}</p>
+<p class="pills">
+{% if published > 0 %}<span>{{ published }} paper{% if published != 1 %}s{% endif %} since {{ first_year }}</span>{% else %}<span>No published results yet</span>{% endif %}
+{% if page.with %}<span>With {{ page.with }}</span>{% endif %}
+<a href="#history">{{ page.history_title | default: "What changed" }} →</a>
+</p>
+</div>
+<img class="tall" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">
+</section>
+
+<section class="wrap">
+<div class="card pad">
+<p class="eyebrow">In short</p>
+<p class="big-text">{{ page.in_short }}</p>
+{% if page.stats %}<div class="stats">{% for s in page.stats %}<div><strong>{{ s.number }}</strong>{{ s.label }}</div>{% endfor %}</div>{% endif %}
+{% if page.managers %}<div class="tinted note"><strong>What this means for forest managers</strong>{{ page.managers | markdownify }}</div>{% endif %}
+</div>
+</section>
+
+{% if page.key_result %}{% assign k = page.key_result %}
+<section class="wrap block two even">
+<div>
+<p class="eyebrow">Key result</p>
+<h2>{{ k.title }}</h2>
+<div class="lead small">{{ k.text | markdownify }}</div>
+</div>
+<figure class="card pad figure">
+<figcaption><strong>{{ k.figure_title }}</strong>{{ k.figure_note }}</figcaption>
+{% if k.bars %}{% for x in k.bars %}<div class="bar"><span>{{ x.label }}</span><span class="track"><span style="width: {{ x.percent_of_width }}%"></span></span><b>{{ x.value }}</b></div>{% endfor %}{% endif %}
+{% if k.panels %}<div class="panels">{% for x in k.panels %}<div>{{ x.when }}<strong>{{ x.what }}</strong>{{ x.note }}</div>{% endfor %}</div>{% endif %}
+<p>Source: <a href="{{ k.source_link }}">{{ k.source }}</a></p>
+</figure>
+</section>
+{% endif %}
+
+<section class="wrap block" id="history">
+<div class="history">
+<p class="eyebrow">History</p>
+<h2>{% if published > 0 %}How my understanding has changed{% else %}The studies so far{% endif %}</h2>
+<div class="vine" aria-hidden="true">
+{% for h in page.history reversed %}
+<div><span class="stem"><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="{% cycle 'M0 10 C100 10 100 70 200 70', 'M0 70 C100 70 100 10 200 10' %}"/></svg><i class="leaf {{ h.state }}"></i></span><b>{{ h.when }}</b><strong>{{ h.short }}</strong></div>
+{% endfor %}
+</div>
+<ul>
+{% for h in page.history %}
+<li><b>{{ h.when }}{% if h.state == "progress" and published > 0 %}<small>In progress</small>{% endif %}</b><div><strong>{{ h.title }}</strong>{{ h.text | markdownify }}{% if h.link %}<a href="{% if h.link contains '://' %}{{ h.link }}{% else %}{{ h.link | relative_url }}{% endif %}">{{ h.link_text }}</a>{% endif %}</div></li>
+{% endfor %}
+</ul>
+</div>
+</section>
+
+{% for m in page.meets %}
+<section class="wrap block">
+<div class="tinted row-link"><span><strong class="title">Where threads meet</strong><span class="muted">{{ m.text }}</span></span><a class="btn olive" href="{{ m.link | relative_url }}">Go to {{ m.name }} →</a></div>
+</section>
+{% endfor %}
+
+{% assign body = content | strip %}{% if body != "" %}<section class="wrap block prose">{{ content }}</section>{% endif %}
+
+{% if page.questions %}
+<section class="wrap block">
+<p class="eyebrow">Still unanswered</p>
+<h2>Open questions</h2>
+<ol class="questions">{% for q in page.questions %}<li class="card">{{ q }}</li>{% endfor %}</ol>
+</section>
+{% endif %}

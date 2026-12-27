@@ -1,0 +1,15 @@
+<li>
+<span class="when">{{ p.year }}</span>
+<div class="grow">
+<h3>{{ p.title }}</h3>
+<p class="cite">{{ p.authors }}. <em>{{ p.journal }}</em>. <a href="{{ p.doi }}">{{ p.doi | remove: "https://" }}</a></p>
+{% if p.finding %}<p class="oneline"><b>In one line:</b> {{ p.finding }}</p>{% endif %}
+</div>
+<div class="side">
+{% if p.status %}<span class="chip">{{ p.status }}</span>{% endif %}
+<span class="links"><a class="go" href="{{ p.doi }}" aria-label="Read paper: {{ p.title | strip_html | escape }}">Read paper →</a>
+{% if p.data %}<a class="go" href="{{ p.data }}" aria-label="Data: {{ p.title | strip_html | escape }}">Data</a>{% endif %}
+{% if p.code %}<a class="go" href="{{ p.code }}" aria-label="Code: {{ p.title | strip_html | escape }}">Code</a>{% endif %}</span>
+{% for t in site.threads %}{% if p.threads contains t.key %}<span class="muted">Part of <a href="{{ t.url | relative_url }}">{{ t.short_title }}</a></span>{% endif %}{% endfor %}
+</div>
+</li>

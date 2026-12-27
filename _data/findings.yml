@@ -1,0 +1,72 @@
+# Rows of the findings table. Take each number from the paper it links to.
+rows:
+- finding: Extra CO₂ removed over 30 years if lianas are cut on five crop trees per hectare, across 250 million ha of logged forest
+  topic: Lianas
+  result: '0.8 Gt CO₂'
+  detail: global estimate
+  source: Putz et al. 2023
+  link: https://doi.org/10.1016/j.foreco.2023.121038
+  status: Published
+- finding: Direct cost of removing carbon that way
+  topic: Lianas
+  result: '<$1'
+  detail: per tonne of CO₂, estimate
+  source: Putz et al. 2023
+  link: https://doi.org/10.1016/j.foreco.2023.121038
+  status: Published
+- finding: How cyclone winds change the share of trees carrying lianas
+  topic: Lianas
+  result: Down, then up
+  detail: lower after 5 and 10 years, higher after 20
+  source: Cayetano et al. 2025
+  link: https://doi.org/10.1111/1365-2745.70101
+  status: Published
+- finding: Growth and mortality gap between trees with and without lianas
+  topic: Lianas
+  result: Narrows
+  detail: as cyclone wind exposure rises
+  source: Cayetano et al. 2025
+  link: https://doi.org/10.1111/1365-2745.70101
+  status: Published
+- finding: Liana regrowth 10 months after low-intensity logging
+  topic: Lianas
+  result: No surge
+  detail: scarcest on log landings
+  source: Mesh et al. 2017
+  link: https://doi.org/10.26525/jtfs2017.29.3.343348
+  status: Published
+- finding: Growth of trees with sublethal health problems, 37,338 trees in four US forests
+  topic: Tree health
+  result: Slower
+  detail: most with crown and stem damage together
+  source: Rocha et al. 2026
+  link: https://doi.org/10.1016/j.foreco.2026.124157
+  status: Published
+- finding: Effect of damage and leaf loss on growth in a subtropical savanna
+  topic: Tree health
+  result: Species differ
+  detail: slower in turkey oak, no link in longleaf pine
+  source: Bowers et al. 2026
+  link: https://doi.org/10.1139/cjfr-2026-0268
+  status: Published
+- finding: Accuracy of spotting dead turkey oaks from imaging spectroscopy
+  topic: Tree health
+  result: '90.4%'
+  detail: '76.6% for trees clearly in decline'
+  source: Zheng et al. 2026
+  link: https://doi.org/10.1016/j.rsase.2026.102117
+  status: Published
+- finding: New longleaf pine seedlings, lowest to highest oak density
+  topic: Tree health
+  result: '+230%'
+  detail: '+360% for grass-stage pines'
+  source: Magee et al. 2024
+  link: https://doi.org/10.1007/s00442-024-05579-y
+  status: Published
+- finding: Distance at which the landscape best predicts diversity in oil palm tree islands
+  topic: Conservation
+  result: '150–700 m'
+  detail: woody plants to understory arthropods
+  source: Cayetano et al. 2023
+  link: https://doi.org/10.1101/2023.09.08.556058
+  status: Preprint

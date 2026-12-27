@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<section class="wrap about">
+<div class="col">
+<div class="about-head">
+<h1>{{ page.title }}</h1>
+</div>
+<div class="prose about-story">{{ content }}</div>
+</div>
+<div class="col">
+<img class="about-photo" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">
+<div class="stack about-side">
+<div class="buttons"><a class="btn olive" href="{{ site.links.cv }}">Download CV</a><a class="btn" href="#contact">Contact me</a></div>
+{% include socials.html %}
+<div class="card pad small"><h2 class="mini-title">Research interests</h2><p class="tags">{% for i in page.interests %}<span>{{ i }}</span>{% endfor %}</p></div>
+<div class="card pad small"><h2 class="mini-title">Methods I use</h2><p class="tags">{% for i in page.methods %}<span>{{ i }}</span>{% endfor %}</p></div>
+</div>
+</div>
+</section>
+<section class="wrap block pair">
+{% for x in page.photos %}<img src="{{ x.photo | relative_url }}" alt="{{ x.alt }}" loading="lazy">{% endfor %}
+</section>
+<section class="wrap block two">
+<div>
+<h2>Career and education</h2>
+<ul class="career">{% for c in page.career %}<li><b>{{ c.years }}</b><span><strong>{{ c.role }}</strong>{{ c.place }}</span></li>{% endfor %}</ul>
+</div>
+<div class="stack">
+{% for c in page.cards %}<div class="card pad small"><h3>{{ c.title }}</h3><p>{{ c.text }}</p>{% if c.link %}<a class="go" href="{{ c.link }}">{{ c.link_text }} →</a>{% endif %}</div>{% endfor %}
+</div>
+</section>
+<section class="wrap block" id="contact">
+<div class="tinted contact">
+<div><h2>Get in touch</h2><p class="lead small">I'm open to collaboration, consultancy, field visits and student enquiries.</p></div>
+<div><a class="btn olive" href="mailto:{{ site.author.email }}">Email me</a><p>{{ site.author.email }}</p></div>
+</div>
+</section>

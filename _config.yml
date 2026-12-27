@@ -1,0 +1,39 @@
+# Site settings. After you change this file, GitHub rebuilds the whole site.
+title: Denver T. Cayetano
+tagline: Forest ecology · Belize
+description: Denver T. Cayetano is a forest ecologist from Belize who studies how logging, hurricanes and lianas change tropical forests.
+url: "https://dcaye93.github.io"
+baseurl: ""          # leave empty for dcaye93.github.io. For a test repo called new-site, use "/new-site"
+lang: en
+
+author:
+  name: Denver T. Cayetano
+  email: denver_cay@hotmail.com
+
+links:
+  scholar: https://scholar.google.com/citations?user=HK0LYxgAAAAJ&hl=en
+  orcid: https://orcid.org/0000-0001-9670-1124
+  linkedin: https://www.linkedin.com/in/denvercayetano/
+  github: https://github.com/dcaye93
+  cv: https://drive.google.com/file/d/15hMQrxY96tfCG5s576NidSGZMKUFiBdq/view?usp=sharing
+
+collections:
+  threads:
+    output: true
+    permalink: /research/:name/
+  papers:
+    output: false
+
+defaults:
+  - scope: { path: "", type: threads }
+    values: { layout: thread }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+permalink: /blog/:year/:month/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
