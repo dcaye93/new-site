@@ -28,16 +28,14 @@ content:
     type: string
   - name: threads
     label: Part of these threads
-    type: select
+    type: reference
+    description: Every research thread is listed here, new ones too. Pick two if it belongs to both, and their pages link to each other.
     options:
+      collection: threads
+      value: '{key}'
+      label: '{list_title}'
+      search: fields.list_title
       multiple: true
-      values:
-      - value: lianas
-        label: Lianas
-      - value: tree-health
-        label: Tree health
-      - value: timber
-        label: Timber management and regeneration
   - name: body
     label: Post
     type: rich-text
@@ -92,16 +90,14 @@ content:
     type: text
   - name: threads
     label: Part of these threads
-    type: select
+    type: reference
+    description: Every research thread is listed here, new ones too. Pick two if it belongs to both, and their pages link to each other.
     options:
+      collection: threads
+      value: '{key}'
+      label: '{list_title}'
+      search: fields.list_title
       multiple: true
-      values:
-      - value: lianas
-        label: Lianas
-      - value: tree-health
-        label: Tree health
-      - value: timber
-        label: Timber management and regeneration
   - name: data
     label: Link to data
     type: string
@@ -132,9 +128,10 @@ content:
     primary: list_title
   fields:
   - name: key
-    label: Short key, like lianas
+    label: Short key, like soil-carbon
     type: string
     required: true
+    description: One or two lowercase words joined by a hyphen, different for every thread. Papers use it to find their thread, so do not change it later.
   - name: stage
     label: Stage
     type: select
@@ -197,7 +194,7 @@ content:
       label: What it means
       type: string
   - name: managers
-    label: What this means for forest managers
+    label: What this means in practice (you can change this heading)
     type: text
   - name: key_result
     label: Key result
@@ -255,6 +252,15 @@ content:
     - name: source_link
       label: Source link
       type: string
+  - name: drawing
+    label: Drawing for the history
+    type: select
+    options:
+      values:
+      - vine
+      - rings
+      - seedlings
+      - dots
   - name: history
     label: History, newest first
     type: object
@@ -295,17 +301,22 @@ content:
     list:
       collapsible:
         collapsed: true
-        summary: '{name}'
+        summary: '{thread}'
     fields:
-    - name: name
+    - name: thread
       label: Other thread
-      type: string
-    - name: link
-      label: Link
-      type: string
+      type: reference
+      required: true
+      options:
+        collection: threads
+        value: '{key}'
+        label: '{list_title}'
+        search: fields.list_title
     - name: text
-      label: Text
+      label: What connects them
       type: text
+      description: One or two sentences, like a shared question or a study in progress.
+    description: Optional. Threads that share a paper link to each other without this. Use it to explain the connection, or to link threads that don't share a paper yet.
   - name: questions
     label: Open questions
     type: string
@@ -313,6 +324,185 @@ content:
   - name: body
     label: Extra text (optional)
     type: rich-text
+- name: you
+  label: Your name, email and links
+  type: file
+  path: _config.yml
+  fields:
+  - name: title
+    label: Your name
+    type: string
+    required: true
+  - name: description
+    label: One line about the website, for search engines
+    type: string
+  - name: author
+    label: Contact
+    type: object
+    fields:
+    - name: name
+      label: Your name again
+      type: string
+    - name: email
+      label: Email
+      type: string
+  - name: links
+    label: Links (leave one empty to hide its button)
+    type: object
+    fields:
+    - name: scholar
+      label: Google Scholar
+      type: string
+    - name: orcid
+      label: ORCID
+      type: string
+    - name: linkedin
+      label: LinkedIn
+      type: string
+    - name: github
+      label: GitHub
+      type: string
+    - name: cv
+      label: CV
+      type: string
+- name: text
+  label: Homepage, page text and logo
+  type: file
+  path: _data/text.yml
+  fields:
+  - name: header
+    label: Header
+    type: object
+    fields:
+    - name: logo
+      label: Logo, a square picture (empty = the leaf drawing)
+      type: image
+    - name: tagline
+      label: Line under your name
+      type: string
+  - name: home
+    label: Top of the homepage
+    type: object
+    fields:
+    - name: role
+      label: Job title
+      type: string
+    - name: place
+      label: Institution
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+    - name: photo
+      label: Photo
+      type: image
+    - name: photo_alt
+      label: What the photo shows
+      type: string
+  - name: research
+    label: Research page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: steps
+      label: The three numbered notes
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: findings
+      label: Line about the findings table
+      type: text
+    - name: emerging
+      label: Line about emerging work
+      type: text
+  - name: publications
+    label: Publications page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+  - name: evidence
+    label: Findings page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: note
+      label: Note under the table
+      type: string
+  - name: blog
+    label: Blog page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+  - name: headings
+    label: Section headings
+    type: object
+    fields:
+    - name: updates
+      label: 'Homepage: latest updates'
+      type: string
+    - name: field
+      label: 'Homepage: field photos'
+      type: string
+    - name: research
+      label: 'Research page: title'
+      type: string
+    - name: established
+      label: 'Research page: established threads'
+      type: string
+    - name: emerging
+      label: 'Research page: emerging work'
+      type: string
+    - name: evidence
+      label: 'Findings page: title'
+      type: string
+    - name: managers
+      label: 'Thread page: what this means in practice'
+      type: string
+    - name: history
+      label: 'Thread page: history'
+      type: string
+    - name: meets
+      label: 'Thread page: link to another thread'
+      type: string
+    - name: questions
+      label: 'Thread page: questions'
+      type: string
+    - name: questions_line
+      label: 'Thread page: line under questions'
+      type: string
+    - name: blog
+      label: 'Blog page: title'
+      type: string
+    - name: footer
+      label: Bottom of every page
+      type: string
+  - name: contact
+    label: Contact
+    type: object
+    fields:
+    - name: line
+      label: Line at the bottom of every page
+      type: text
+    - name: about_line
+      label: Line in the Get in touch box
+      type: text
 - name: emerging
   label: Emerging topics
   type: file
@@ -335,28 +525,6 @@ content:
     - name: so_far
       label: So far
       type: text
-- name: news
-  label: News
-  type: file
-  path: _data/news.yml
-  fields:
-  - name: items
-    label: News, newest first
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{date}: {text}'
-    fields:
-    - name: date
-      label: Date, like Dec 2026
-      type: string
-    - name: text
-      label: News
-      type: text
-    - name: link
-      label: Link
-      type: string
 - name: findings
   label: Findings table
   type: file
@@ -458,10 +626,6 @@ content:
     label: Research interests
     type: string
     list: true
-  - name: methods
-    label: Methods
-    type: string
-    list: true
   - name: photos
     label: Two field photos
     type: object
@@ -507,12 +671,20 @@ content:
     - name: text
       label: Text
       type: text
-    - name: link
-      label: Link
-      type: string
-    - name: link_text
-      label: Link text
-      type: string
+    - name: links
+      label: Links (add as many as you like)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{text}'
+      fields:
+      - name: text
+        label: What it says, like the outlet and headline
+        type: string
+      - name: link
+        label: Link
+        type: string
   - name: body
     label: About me text
     type: rich-text
