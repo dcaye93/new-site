@@ -1,0 +1,521 @@
+# Sets up the editing forms at app.pagescms.org. The website itself does not use this file.
+media:
+  input: assets/img
+  output: /assets/img
+content:
+- name: posts
+  label: Blog posts
+  type: collection
+  path: _posts
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    primary: title
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: summary
+    label: One-sentence summary
+    type: text
+  - name: photo
+    label: Photo
+    type: image
+  - name: photo_alt
+    label: What the photo shows
+    type: string
+  - name: threads
+    label: Part of these threads
+    type: select
+    options:
+      multiple: true
+      values:
+      - value: lianas
+        label: Lianas
+      - value: tree-health
+        label: Tree health
+      - value: timber
+        label: Timber management and regeneration
+  - name: body
+    label: Post
+    type: rich-text
+- name: papers
+  label: Papers
+  type: collection
+  path: _papers
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - year
+    primary: title
+    sort:
+    - year
+    default:
+      sort: year
+      order: desc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: authors
+    label: Authors
+    type: string
+  - name: journal
+    label: Journal, volume and pages
+    type: string
+  - name: year
+    label: Year
+    type: number
+    required: true
+  - name: month
+    label: Year and month, like 2026-12 (sets the order)
+    type: string
+    required: true
+  - name: kind
+    label: Type
+    type: select
+    options:
+      values:
+      - article
+      - preprint
+    required: true
+  - name: doi
+    label: DOI link, starting with https://
+    type: string
+    required: true
+  - name: finding
+    label: The finding in one line
+    type: text
+  - name: threads
+    label: Part of these threads
+    type: select
+    options:
+      multiple: true
+      values:
+      - value: lianas
+        label: Lianas
+      - value: tree-health
+        label: Tree health
+      - value: timber
+        label: Timber management and regeneration
+  - name: data
+    label: Link to data
+    type: string
+  - name: code
+    label: Link to code
+    type: string
+  - name: status
+    label: Label for a preprint, like Preprint 2026
+    type: string
+  - name: selected
+    label: Show on the homepage
+    type: boolean
+  - name: short_cite
+    label: Short citation for the homepage
+    type: string
+  - name: home_line
+    label: One line for the homepage
+    type: text
+- name: threads
+  label: Research threads
+  type: collection
+  path: _threads
+  filename: '{primary}.md'
+  view:
+    fields:
+    - list_title
+    - stage
+    primary: list_title
+  fields:
+  - name: key
+    label: Short key, like lianas
+    type: string
+    required: true
+  - name: stage
+    label: Stage
+    type: select
+    options:
+      values:
+      - established
+      - emerging
+    required: true
+  - name: order
+    label: Order in the list
+    type: number
+  - name: short_title
+    label: Short name
+    type: string
+  - name: list_title
+    label: Name in lists
+    type: string
+  - name: title
+    label: Page title
+    type: string
+  - name: question
+    label: The question
+    type: text
+  - name: summary
+    label: Homepage summary
+    type: text
+  - name: latest
+    label: Latest, in one line
+    type: string
+  - name: with
+    label: Collaborators
+    type: string
+  - name: photo
+    label: Main photo
+    type: image
+  - name: photo_alt
+    label: What the photo shows
+    type: string
+  - name: thumb
+    label: Small photo
+    type: image
+  - name: history_title
+    label: Text on the history button
+    type: string
+  - name: in_short
+    label: In short
+    type: text
+  - name: stats
+    label: Key numbers
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{number}'
+    fields:
+    - name: number
+      label: Number
+      type: string
+    - name: label
+      label: What it means
+      type: string
+  - name: managers
+    label: What this means for forest managers
+    type: text
+  - name: key_result
+    label: Key result
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: figure_title
+      label: Figure title
+      type: string
+    - name: figure_note
+      label: Figure note
+      type: string
+    - name: bars
+      label: Bars
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: value
+        label: Value
+        type: string
+      - name: percent_of_width
+        label: Bar length, 0 to 100
+        type: number
+    - name: panels
+      label: Boxes
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{when}'
+      fields:
+      - name: when
+        label: When
+        type: string
+      - name: what
+        label: What
+        type: string
+      - name: note
+        label: Note
+        type: string
+    - name: source
+      label: Source
+      type: string
+    - name: source_link
+      label: Source link
+      type: string
+  - name: history
+    label: History, newest first
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{when}: {title}'
+    fields:
+    - name: when
+      label: Year
+      type: string
+    - name: state
+      label: State
+      type: select
+      options:
+        values:
+        - published
+        - progress
+        - next
+    - name: short
+      label: Short title
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: What changed
+      type: text
+    - name: link
+      label: Link
+      type: string
+    - name: link_text
+      label: Link text
+      type: string
+  - name: meets
+    label: Where threads meet
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Other thread
+      type: string
+    - name: link
+      label: Link
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: questions
+    label: Open questions
+    type: string
+    list: true
+  - name: body
+    label: Extra text (optional)
+    type: rich-text
+- name: emerging
+  label: Emerging topics
+  type: file
+  path: _data/emerging.yml
+  fields:
+  - name: topics
+    label: Topics
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: question
+      label: Question
+      type: text
+    - name: so_far
+      label: So far
+      type: text
+- name: news
+  label: News
+  type: file
+  path: _data/news.yml
+  fields:
+  - name: items
+    label: News, newest first
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{date}: {text}'
+    fields:
+    - name: date
+      label: Date, like Dec 2026
+      type: string
+    - name: text
+      label: News
+      type: text
+    - name: link
+      label: Link
+      type: string
+- name: findings
+  label: Findings table
+  type: file
+  path: _data/findings.yml
+  fields:
+  - name: rows
+    label: Findings
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{finding}'
+    fields:
+    - name: finding
+      label: Finding
+      type: text
+    - name: topic
+      label: Topic
+      type: string
+    - name: result
+      label: Result
+      type: string
+    - name: detail
+      label: Detail
+      type: string
+    - name: source
+      label: Source
+      type: string
+    - name: link
+      label: Source link
+      type: string
+    - name: status
+      label: Status
+      type: select
+      options:
+        values:
+        - Published
+        - Preprint
+        - Under revision
+- name: pipeline
+  label: In the pipeline
+  type: file
+  path: _data/pipeline.yml
+  fields:
+  - name: items
+    label: Work in progress
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: status
+      label: Status
+      type: string
+    - name: topic
+      label: Topic
+      type: string
+- name: field_photos
+  label: Homepage field photos
+  type: file
+  path: _data/field_photos.yml
+  fields:
+  - name: photos
+    label: Photos
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{caption}'
+    fields:
+    - name: photo
+      label: Photo
+      type: image
+    - name: alt
+      label: What the photo shows
+      type: string
+    - name: caption
+      label: Caption
+      type: string
+- name: about
+  label: About page
+  type: file
+  path: about.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: photo
+    label: Photo
+    type: image
+  - name: photo_alt
+    label: What the photo shows
+    type: string
+  - name: interests
+    label: Research interests
+    type: string
+    list: true
+  - name: methods
+    label: Methods
+    type: string
+    list: true
+  - name: photos
+    label: Two field photos
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{alt}'
+    fields:
+    - name: photo
+      label: Photo
+      type: image
+    - name: alt
+      label: What the photo shows
+      type: string
+  - name: career
+    label: Career and education
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{years}: {role}'
+    fields:
+    - name: years
+      label: Years
+      type: string
+    - name: role
+      label: Role
+      type: string
+    - name: place
+      label: Place
+      type: string
+  - name: cards
+    label: Side cards
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: link
+      label: Link
+      type: string
+    - name: link_text
+      label: Link text
+      type: string
+  - name: body
+    label: About me text
+    type: rich-text
+settings:
+  content:
+    merge: true
