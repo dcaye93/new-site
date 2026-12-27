@@ -42,12 +42,12 @@ research:
     shows how the evidence has developed across papers, how my understanding has
     changed with each paper, and what Im still pondering.
   steps:
-    - title: Threads
-      text: "[Your words: what a research thread is]"
-    - title: Studies
-      text: "[Your words: how new studies join a thread]"
-    - title: Emerging work
-      text: "[Your words: how a topic becomes a thread]"
+    - title: Threads represent broader questions
+      text: ""
+    - title: Studies are added to threads they answer
+      text: ""
+    - title: Emerging work can support or grow threads of their own
+      text: ""
   findings: "[Your words: what the findings table shows]"
   emerging: "[Your words: what emerging work means]"
 publications:
