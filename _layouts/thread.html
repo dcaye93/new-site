@@ -5,72 +5,92 @@ layout: default
 {% for p in site.papers %}{% if p.kind == "article" and p.threads contains page.key %}{% assign published = published | plus: 1 %}{% if p.year < first_year %}{% assign first_year = p.year %}{% endif %}{% endif %}{% endfor %}
 <section class="wrap hero">
 <div class="grow">
-<p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / {{ page.short_title }}</p>
+<p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / {{ page.short_title | default: page.title }}</p>
 <h1>{{ page.title }}</h1>
 <p class="lead">{{ page.question }}</p>
 <p class="pills">
 {% if published > 0 %}<span>{{ published }} paper{% if published != 1 %}s{% endif %} since {{ first_year }}</span>{% else %}<span>No published results yet</span>{% endif %}
-{% if page.with %}<span>With {{ page.with }}</span>{% endif %}
-<a href="#history">{{ page.history_title | default: "What changed" }} →</a>
+{% if page.with and page.with != "" %}<span>With {{ page.with }}</span>{% endif %}
+{% if page.history.size > 0 %}<a href="#history">{{ page.history_title | default: "What changed" }} →</a>{% endif %}
 </p>
 </div>
-<img class="tall" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">
+{% if page.photo and page.photo != "" %}<img class="tall" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
 </section>
 
-<section class="wrap">
+{% if page.in_short and page.in_short != "" %}<section class="wrap">
 <div class="card pad">
 <p class="eyebrow">In short</p>
 <p class="big-text">{{ page.in_short }}</p>
-{% if page.stats %}<div class="stats">{% for s in page.stats %}<div><strong>{{ s.number }}</strong>{{ s.label }}</div>{% endfor %}</div>{% endif %}
-{% if page.managers %}<div class="tinted note"><strong>What this means for forest managers</strong>{{ page.managers | markdownify }}</div>{% endif %}
+{% if page.stats.size > 0 %}<div class="stats">{% for s in page.stats %}<div><strong>{{ s.number }}</strong>{{ s.label }}</div>{% endfor %}</div>{% endif %}
+{% if page.managers and page.managers != "" %}<div class="tinted note"><strong>{{ site.data.text.headings.managers }}</strong>{{ page.managers | markdownify }}</div>{% endif %}
 </div>
-</section>
+</section>{% endif %}
 
-{% if page.key_result %}{% assign k = page.key_result %}
+{% if page.key_result.title and page.key_result.title != "" %}{% assign k = page.key_result %}
 <section class="wrap block two even">
 <div>
 <p class="eyebrow">Key result</p>
 <h2>{{ k.title }}</h2>
 <div class="lead small">{{ k.text | markdownify }}</div>
 </div>
-<figure class="card pad figure">
+{% if k.bars.size > 0 or k.panels.size > 0 %}<figure class="card pad figure">
 <figcaption><strong>{{ k.figure_title }}</strong>{{ k.figure_note }}</figcaption>
 {% if k.bars %}{% for x in k.bars %}<div class="bar"><span>{{ x.label }}</span><span class="track"><span style="width: {{ x.percent_of_width }}%"></span></span><b>{{ x.value }}</b></div>{% endfor %}{% endif %}
-{% if k.panels %}<div class="panels">{% for x in k.panels %}<div>{{ x.when }}<strong>{{ x.what }}</strong>{{ x.note }}</div>{% endfor %}</div>{% endif %}
-<p>Source: <a href="{{ k.source_link }}">{{ k.source }}</a></p>
-</figure>
+{% if k.panels.size > 0 %}<div class="panels">{% for x in k.panels %}<div>{{ x.when }}<strong>{{ x.what }}</strong>{{ x.note }}</div>{% endfor %}</div>{% endif %}
+{% if k.source and k.source != "" %}<p>Source: {% if k.source_link and k.source_link != "" %}<a href="{{ k.source_link }}">{{ k.source }}</a>{% else %}{{ k.source }}{% endif %}</p>{% endif %}
+</figure>{% endif %}
 </section>
 {% endif %}
 
-<section class="wrap block" id="history">
+{% if page.history.size > 0 %}<section class="wrap block" id="history">
 <div class="history">
-<p class="eyebrow">History</p>
-<h2>{% if published > 0 %}How my understanding has changed{% else %}The studies so far{% endif %}</h2>
-<div class="vine" aria-hidden="true">
-{% for h in page.history reversed %}
-<div><span class="stem"><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="{% cycle 'M0 10 C100 10 100 70 200 70', 'M0 70 C100 70 100 10 200 10' %}"/></svg><i class="leaf {{ h.state }}"></i></span><b>{{ h.when }}</b><strong>{{ h.short }}</strong></div>
+<h2>{% if published > 0 %}{{ site.data.text.headings.history }}{% else %}The studies so far{% endif %}</h2>
+{% if page.history.size > 10 %}
+<div class="long-vine{% if page.drawing == "vine" or page.drawing == "rings" or page.drawing == "seedlings" %} is-{{ page.drawing }}{% else %} is-dots{% endif %}" aria-hidden="true">
+{% assign shown_year = "" %}{% for h in page.history reversed %}<span class="{{ h.state }}">{% if page.drawing == "rings" %}<svg viewBox="0 0 40 60"><circle class="on" cx="20" cy="30" r="15"/><circle class="ring" cx="20" cy="30" r="10"/><circle class="ring" cx="20" cy="30" r="5"/></svg>{% elsif page.drawing == "seedlings" %}<svg viewBox="0 0 40 60"><path class="twig" d="M20 60 V26"/><path class="on" d="M20 47 C11 47 5 41 4 33 C13 33 19 39 20 47Z M20 40 C29 40 35 34 36 26 C27 26 21 32 20 40Z M20 27 C15 21 15 13 20 6 C25 13 25 21 20 27Z"/></svg>{% elsif page.drawing != "vine" %}<svg viewBox="0 0 40 60"><circle class="on" cx="20" cy="30" r="8"/></svg>{% else %}<svg viewBox="0 0 40 60" preserveAspectRatio="none"><path class="line" d="{% cycle 'M0 30 C13 25 27 20 40 20', 'M0 20 C13 20 27 25 40 30', 'M0 30 C13 35 27 40 40 40', 'M0 40 C13 40 27 35 40 30' %}"/><path class="on" d="{% cycle 'M20 23 C16 13 22 6 32 4 C34 14 29 21 20 23Z', 'M20 23 C29 25 34 32 32 42 C22 40 16 33 20 23Z', 'M20 37 C16 27 22 20 32 18 C34 28 29 35 20 37Z', 'M20 37 C29 39 34 46 32 56 C22 54 16 47 20 37Z' %}"/></svg>{% endif %}{% if h.when != shown_year %}<b>{{ h.when }}</b>{% endif %}</span>{% assign shown_year = h.when %}
 {% endfor %}
 </div>
 <ul>
-{% for h in page.history %}
-<li><b>{{ h.when }}{% if h.state == "progress" and published > 0 %}<small>In progress</small>{% endif %}</b><div><strong>{{ h.title }}</strong>{{ h.text | markdownify }}{% if h.link %}<a href="{% if h.link contains '://' %}{{ h.link }}{% else %}{{ h.link | relative_url }}{% endif %}">{{ h.link_text }}</a>{% endif %}</div></li>
-{% endfor %}
+{% for h in page.history limit: 6 %}{% include step.html %}{% endfor %}
 </ul>
-</div>
-</section>
-
-{% for m in page.meets %}
-<section class="wrap block">
-<div class="tinted row-link"><span><strong class="title">Where threads meet</strong><span class="muted">{{ m.text }}</span></span><a class="btn olive" href="{{ m.link | relative_url }}">Go to {{ m.name }} →</a></div>
-</section>
+<details class="earlier">
+<summary>Show {{ page.history.size | minus: 6 }} earlier steps</summary>
+<ul>
+{% for h in page.history offset: 6 %}{% include step.html %}{% endfor %}
+</ul>
+</details>
+{% else %}
+<div class="vine{% if page.drawing == "vine" or page.drawing == "rings" or page.drawing == "seedlings" %} is-{{ page.drawing }}{% else %} is-dots{% endif %}" aria-hidden="true">
+{% for h in page.history reversed %}
+<div><span class="stem">{% if page.drawing == "vine" %}<svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="{% cycle 'M0 10 C100 10 100 70 200 70', 'M0 70 C100 70 100 10 200 10' %}"/></svg><i class="leaf {{ h.state }}"></i>{% elsif page.drawing == "rings" %}{% if page.history.size > 5 %}{% assign gap = 3 %}{% else %}{% assign gap = 6 %}{% endif %}{% assign outer = forloop.index | times: gap | plus: 8 %}<svg class="icon {{ h.state }}" viewBox="0 0 80 80"><circle class="on" cx="40" cy="40" r="{{ outer }}"/>{% for i in (1..forloop.index) %}{% assign r = i | times: gap | plus: 8 | minus: gap %}<circle class="ring" cx="40" cy="40" r="{{ r }}"/>{% endfor %}</svg>{% elsif page.drawing == "seedlings" %}<svg class="icon {{ h.state }}" viewBox="0 0 80 80"><path class="twig" d="M40 80 V32"/><path class="on" d="M40 62 C26 62 17 54 15 42 C29 42 38 50 40 62Z M40 50 C54 50 63 42 65 30 C51 30 42 38 40 50Z M40 34 C32 26 32 14 40 5 C48 14 48 26 40 34Z"/></svg>{% else %}<svg class="icon {{ h.state }}" viewBox="0 0 80 80"><circle class="on" cx="40" cy="40" r="11"/></svg>{% endif %}</span><b>{{ h.when }}</b><strong>{{ h.short }}</strong></div>
 {% endfor %}
+</div>
+<ul>
+{% for h in page.history %}{% include step.html %}{% endfor %}
+</ul>
+{% endif %}
+</div>
+</section>{% endif %}
+
+{% for t in site.threads %}{% if t.key != page.key %}
+{% assign linked = false %}{% assign note = "" %}{% assign shared = 0 %}
+{% for m in page.meets %}{% if m.thread == t.key %}{% assign linked = true %}{% if m.text %}{% assign note = m.text %}{% endif %}{% endif %}{% endfor %}
+{% for m in t.meets %}{% if m.thread == page.key %}{% assign linked = true %}{% endif %}{% endfor %}
+{% for p in site.papers %}{% if p.threads contains page.key and p.threads contains t.key %}{% assign shared = shared | plus: 1 %}{% assign linked = true %}{% endif %}{% endfor %}
+{% if linked %}
+<section class="wrap block">
+<div class="tinted row-link"><span><strong class="title">{{ site.data.text.headings.meets }}</strong><span class="muted">{{ note }}{% if shared == 1 %} One paper sits in both threads.{% elsif shared > 1 %} {{ shared }} papers sit in both threads.{% elsif note == "" %}This thread connects with {{ t.list_title }}.{% endif %}</span></span><a class="btn olive" href="{{ t.url | relative_url }}">Go to {{ t.short_title | default: t.list_title }} →</a></div>
+</section>
+{% endif %}
+{% endif %}{% endfor %}
 
 {% assign body = content | strip %}{% if body != "" %}<section class="wrap block prose">{{ content }}</section>{% endif %}
 
-{% if page.questions %}
+{% assign asked = 0 %}{% for q in page.questions %}{% if q != "" %}{% assign asked = asked | plus: 1 %}{% endif %}{% endfor %}
+{% if asked > 0 %}
 <section class="wrap block">
-<p class="eyebrow">Still unanswered</p>
-<h2>Open questions</h2>
-<ol class="questions">{% for q in page.questions %}<li class="card">{{ q }}</li>{% endfor %}</ol>
+<h2>{{ site.data.text.headings.questions }}</h2>
+{% if site.data.text.headings.questions_line and site.data.text.headings.questions_line != "" %}<p class="questions-line">{{ site.data.text.headings.questions_line }}</p>{% endif %}
+<ol class="questions{% if asked > 5 %} many{% endif %}">{% for q in page.questions %}{% if q != "" %}<li>{{ q }}</li>{% endif %}{% endfor %}</ol>
 </section>
 {% endif %}

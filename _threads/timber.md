@@ -5,37 +5,38 @@ order: 1
 short_title: Timber management and regeneration
 list_title: Timber management and regeneration
 title: Timber management and regeneration
-question: How can managed forests in Belize keep supplying timber, and are enough young trees growing back after logging?
-summary: How can managed forests keep supplying timber, and are enough young trees growing back after logging?
-latest: A mahogany regeneration project since 2015, and new work with existing logging survey data.
+question: '[Your words: the question behind this thread]'
+summary: '[Your words: this work in one line]'
+latest: '[Your words: the latest in one line]'
 photo: /assets/img/mahogany.jpg
 photo_alt: Looking up the trunk of an old mahogany tree in the Belize Maya Forest
 thumb: /assets/img/canopy.jpg
 history_title: The studies so far
-in_short: This work asks what low-intensity, reduced-impact logging means for the next generation of timber trees in Belize, starting with Big-leaf Mahogany. Results will appear here once they are ready.
+in_short: '[Your words: what you know so far, in two or three sentences]'
+drawing: seedlings
 history:
 - when: Next
   state: next
   short: Ten-year mahogany resurvey
   title: Ten-year mahogany resurvey
-  text: 'Proposed: a return to the regeneration transects ten years after harvest.'
+  text: '[Your words: what this study did, and what changed]'
 - when: '2026'
   state: progress
   short: Logging survey synthesis
-  title: Learning from logging surveys
-  text: Reusing stock survey data that already exist to answer forest management questions in Belize.
+  title: Logging survey synthesis
+  text: '[Your words: what this study did, and what changed]'
 - when: '2015'
   state: progress
   short: Mahogany regeneration
-  title: Mahogany regeneration in a managed forest
-  text: An ongoing project with Dr. Elma Kay and Dr. Alex Finkral on the long-term effects of reduced-impact logging.
+  title: Mahogany regeneration
+  text: '[Your words: what this study did, and what changed]'
 - when: '2014'
   state: progress
   short: Mahogany enrichment
-  title: Mahogany enrichment planting
-  text: My BSc thesis assessed survival, growth and influencing agents in a mahogany enrichment program.
+  title: Mahogany enrichment
+  text: '[Your words: what this study did, and what changed]'
 questions:
-- Does enough young mahogany survive after logging to supply the next harvest?
-- What helps seedlings grow into timber trees?
-- Where in Belize are timber species regenerating best?
+- '[Your words: open question 1]'
+- '[Your words: open question 2]'
+- '[Your words: open question 3]'
 ---

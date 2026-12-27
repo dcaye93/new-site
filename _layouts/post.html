@@ -4,8 +4,8 @@ layout: default
 <article class="wrap post">
 <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}">Blog</a> / {{ page.date | date: "%-d %B %Y" }}</p>
 <h1>{{ page.title }}</h1>
-{% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
-{% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
+{% if page.summary and page.summary != "" %}<p class="lead">{{ page.summary }}</p>{% endif %}
+{% if page.photo and page.photo != "" %}<img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
 <div class="prose">{{ content }}</div>
 {% for t in site.threads %}{% if page.threads contains t.key %}<p class="part">Part of <a href="{{ t.url | relative_url }}">{{ t.list_title }}</a></p>{% endif %}{% endfor %}
 </article>

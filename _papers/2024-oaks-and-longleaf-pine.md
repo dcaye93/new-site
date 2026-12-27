@@ -6,7 +6,7 @@ year: 2024
 month: '2024-06'
 kind: article
 doi: https://doi.org/10.1007/s00442-024-05579-y
-finding: young longleaf pines were denser and grew faster where there were more oaks.
+finding: '[Your words: the main finding in one line]'
 threads:
 - tree-health
 ---

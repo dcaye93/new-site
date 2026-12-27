@@ -6,7 +6,7 @@ year: 2017
 month: '2017-07'
 kind: article
 doi: https://doi.org/10.26525/jtfs2017.29.3.343348
-finding: a low-intensity harvest did not make lianas proliferate, and they were scarcest on log landings.
+finding: '[Your words: the main finding in one line]'
 threads:
 - lianas
 ---

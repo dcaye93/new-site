@@ -1,9 +1,9 @@
 # Site settings. After you change this file, GitHub rebuilds the whole site.
 title: Denver T. Cayetano
 tagline: Forest ecology · Belize
-description: Denver T. Cayetano is a forest ecologist from Belize who studies how logging, hurricanes and lianas change tropical forests.
+description: The research website of Denver T. Cayetano, forest ecologist from Belize.
 url: "https://dcaye93.github.io"
-baseurl: "/new-site"          # leave empty for dcaye93.github.io. For a test repo called new-site, use "/new-site"
+baseurl: "/new-site"   # for the main address, dcaye93.github.io, change this to ""
 lang: en
 
 author:

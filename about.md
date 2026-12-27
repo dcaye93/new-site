@@ -3,7 +3,7 @@ layout: about
 nav: about
 title: About me
 permalink: /about/
-description: About Denver T. Cayetano, forest ecologist from Belize.
+description: About me, my career and how to get in touch.
 photo: /assets/img/face.jpg
 photo_alt: Denver Cayetano smiling in an autumn forest
 interests:
@@ -16,12 +16,6 @@ interests:
 - Tropical biodiversity
 - Restoration
 - Forest monitoring
-methods:
-- Bayesian models in R (brms)
-- Permanent plots and forest inventory
-- Field experiments
-- QGIS and remote sensing
-- Plant taxonomy and herbarium curation
 photos:
 - photo: /assets/img/measure-wide.jpg
   alt: A field worker standing on the buttress of a large tree to measure its trunk
@@ -52,19 +46,21 @@ career:
 cards:
 - title: Awards
   text: FRC Outstanding Dissertation Award, University of Florida (2025) · Göttingen Prize for Forest Ecosystem Research, for my MSc thesis (2022) · Honorary Research Associate, University of Oxford (2018–2020)
-  link: https://drive.google.com/file/d/15hMQrxY96tfCG5s576NidSGZMKUFiBdq/view?usp=sharing
-  link_text: Full list in my CV
+  links:
+  - text: Full list in my CV
+    link: https://drive.google.com/file/d/15hMQrxY96tfCG5s576NidSGZMKUFiBdq/view?usp=sharing
 - title: Teaching and mentoring
-  text: I teach forest ecology and field methods in Belize, was a teaching assistant at the University of Florida (2022–2024), and have supervised 13 interns and research fellows.
+  text: '[Your words: your teaching and mentoring]'
 - title: Service
-  text: Executive member of the Belize chapter of the Mesoamerican Society for Biology and Conservation (2011–2019), on the organising committee of its annual research symposium for seven years.
+  text: '[Your words: your service, such as the MSBC Belize chapter]'
 - title: In the media
-  text: The Nature Conservancy featured our liana cutting work in the Belize Maya Forest.
-  link: https://www.nature.org/en-us/what-we-do/our-insights/perspectives/science-conservation-community-belize-maya-forest/
-  link_text: Read the feature
+  text: '[Your words: a line about your media features, or leave this empty]'
+  links:
+  - text: The Nature Conservancy, liana cutting in the Belize Maya Forest
+    link: https://www.nature.org/en-us/what-we-do/our-insights/perspectives/science-conservation-community-belize-maya-forest/
 ---
-I am a forest ecologist from Belize, and much of my research takes place in the managed forests of my home country. As a forester, I keep coming back to a practical question: how do disturbances such as logging, hurricanes and lianas change tropical forests, and what can managers do about it? I think the answers matter most when they reach the people making decisions on the ground, from concession managers to community forest groups.
+[Your words: who you are and where you come from]
 
-I studied Natural Resources Management at the University of Belize, then completed an MSc in Forest Sciences and Forest Ecology at the University of Göttingen as a DAAD scholar, where I studied how landscapes shape biodiversity in experimental tree islands. In between, I spent four years as a forest biologist at UB-ERI, coordinating monitoring across a national network of 30 permanent plots. For my PhD at the University of Florida, I established a liana-cutting experiment in the Belize Maya Forest with The Nature Conservancy, cutting the lianas around roughly 350 of 700 trees of six timber species. I use Bayesian models for most of my analyses because they let me report how uncertain each estimate is, which matters when managers act on the numbers. I also work with colleagues at the University of Florida on how tree health and neighbouring trees affect growth in the savannas and forests of the eastern United States.
+[Your words: your path, from Belize to Göttingen, Florida and back]
 
-Before my current role, I was a postdoctoral fellow with the National Herbarium of Belize and Caves Branch Botanical Garden, leading work to digitise a collection of about 25,000 specimens. Today, I lead the Sustainable Landscapes Program at the University of Belize Environmental Research Institute (UB-ERI), which brings together bird monitoring, mammal research, and community and climate work. I also teach forest ecology and field methods. Why organise this website as a set of research threads? Perhaps because my questions tend to outlast any single paper, and I would like readers to see how the evidence changes as new studies come in.
+[Your words: what you do now, and what matters to you]

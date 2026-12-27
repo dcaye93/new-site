@@ -1,8 +1,8 @@
 <header class="top">
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="{{ '/' | relative_url }}">
-<span class="logo"><svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26 C 10 20, 8 12, 15 9 S 24 4, 26 3" fill="none" stroke="#F28C28" stroke-width="2.4" stroke-linecap="round"/><path d="M15 9 C 13 5, 16 3, 19 4 C 19 7, 17 9, 15 9 Z" fill="#F28C28"/><path d="M9 18 C 5 17, 4 14, 6 12 C 9 13, 10 16, 9 18 Z" fill="#F28C28"/></svg></span>
-<span><strong>{{ site.title }}</strong><small>{{ site.tagline }}</small></span>
+<span class="logo">{% if site.data.text.header.logo and site.data.text.header.logo != "" %}<img src="{{ site.data.text.header.logo | relative_url }}" alt="">{% else %}<svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26 C 10 20, 8 12, 15 9 S 24 4, 26 3" fill="none" stroke="#F28C28" stroke-width="2.4" stroke-linecap="round"/><path d="M15 9 C 13 5, 16 3, 19 4 C 19 7, 17 9, 15 9 Z" fill="#F28C28"/><path d="M9 18 C 5 17, 4 14, 6 12 C 9 13, 10 16, 9 18 Z" fill="#F28C28"/></svg>{% endif %}</span>
+<span><strong>{{ site.title }}</strong><small>{{ site.data.text.header.tagline }}</small></span>
 </a>
 <div class="menu">{% include menu.html %}</div>
 <details class="phone-menu">

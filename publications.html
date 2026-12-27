@@ -3,19 +3,20 @@ layout: default
 nav: publications
 title: Publications
 permalink: /publications/
-description: Papers, preprints and work in progress by Denver T. Cayetano.
+description: Papers, preprints and work in progress.
 ---
 <section class="wrap page-top">
-<p class="eyebrow">Publications</p>
 <h1>Publications</h1>
-<p class="lead">Every paper, whether or not it belongs to a research thread. Each one links to the published version.</p>
+<p class="lead">{{ site.data.text.publications.intro }}</p>
 </section>
 {% assign articles = site.papers | where: "kind", "article" | sort: "month" | reverse %}
 {% assign preprints = site.papers | where: "kind", "preprint" | sort: "month" | reverse %}
+{% if articles.size > 0 %}
 <section class="wrap">
 <h2>Journal papers</h2>
 <ul class="papers">{% for p in articles %}{% include paper.html %}{% endfor %}</ul>
 </section>
+{% endif %}
 {% if preprints.size > 0 %}
 <section class="wrap block">
 <h2>Preprints</h2>

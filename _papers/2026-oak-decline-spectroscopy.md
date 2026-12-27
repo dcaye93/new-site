@@ -6,7 +6,7 @@ year: 2026
 month: '2026-08'
 kind: article
 doi: https://doi.org/10.1016/j.rsase.2026.102117
-finding: imaging spectroscopy identified dead turkey oaks with 90.4% accuracy, and trees clearly in decline with 76.6%.
+finding: '[Your words: the main finding in one line]'
 threads:
 - tree-health
 ---

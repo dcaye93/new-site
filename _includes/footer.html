@@ -1,13 +1,13 @@
 <footer class="bottom">
 <div class="wrap">
-<h2>Let's work together.</h2>
-<p>I'm open to collaboration, consultancy and visits.</p>
+<h2>{{ site.data.text.headings.footer }}</h2>
+<p>{{ site.data.text.contact.line }}</p>
 <div class="buttons">
 <a class="btn orange" href="mailto:{{ site.author.email }}">Email me</a>
-<a class="btn line" href="{{ site.links.cv }}">Download CV</a>
-<a class="btn line" href="{{ site.links.scholar }}">Google Scholar</a>
-<a class="btn line" href="{{ site.links.linkedin }}">LinkedIn</a>
-<a class="btn line" href="{{ site.links.github }}">GitHub</a>
+{% if site.links.cv and site.links.cv != "" %}<a class="btn line" href="{{ site.links.cv }}">Download CV</a>{% endif %}
+{% if site.links.scholar and site.links.scholar != "" %}<a class="btn line" href="{{ site.links.scholar }}">Google Scholar</a>{% endif %}
+{% if site.links.linkedin and site.links.linkedin != "" %}<a class="btn line" href="{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
+{% if site.links.github and site.links.github != "" %}<a class="btn line" href="{{ site.links.github }}">GitHub</a>{% endif %}
 </div>
 <p class="copy">© {{ site.time | date: "%Y" }} {{ site.title }} · Last updated {{ site.time | date: "%B %Y" }}</p>
 </div>

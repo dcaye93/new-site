@@ -3,12 +3,12 @@ layout: default
 nav: research
 title: What the evidence says
 permalink: /evidence/
-description: The main findings from Denver T. Cayetano's papers in one table, each linked to its source.
+description: The main findings in one table, each linked to its source.
 ---
 <section class="wrap page-top">
 <p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / Key findings</p>
-<h1>What the evidence says</h1>
-<p class="lead">The main results from my papers in one place, each linked to its source.</p>
+<h1>{{ site.data.text.headings.evidence }}</h1>
+<p class="lead">{{ site.data.text.evidence.intro }}</p>
 </section>
 <section class="wrap">
 {% assign topics = site.data.findings.rows | map: "topic" | uniq %}
@@ -17,7 +17,7 @@ description: The main findings from Denver T. Cayetano's papers in one table, ea
 <button type="button" aria-pressed="true" data-topic="">All</button>
 {% for t in topics %}<button type="button" aria-pressed="false" data-topic="{{ t }}">{{ t }}</button>{% endfor %}
 </div>
-<label class="search" hidden>Search findings<input type="search" id="find" placeholder="Try ‘cyclones’"></label>
+<label class="search" hidden>Search findings<input type="search" id="find"></label>
 </div>
 <p id="shown" class="muted" aria-live="polite"></p>
 <div class="card table">
@@ -31,6 +31,6 @@ description: The main findings from Denver T. Cayetano's papers in one table, ea
 </tbody>
 </table>
 </div>
-<p class="muted">1 Gt is one billion tonnes.</p>
+{% if site.data.text.evidence.note and site.data.text.evidence.note != "" %}<p class="muted">{{ site.data.text.evidence.note }}</p>{% endif %}
 </section>
 <script src="{{ '/assets/js/evidence.js' | relative_url }}"></script>
