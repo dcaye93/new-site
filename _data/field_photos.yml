@@ -1,14 +1,13 @@
-# The homepage shows the first four photos.
 photos:
-- photo: /assets/img/mahogany.jpg
-  alt: Looking up the trunk of an old mahogany tree
-  caption: '[Your words: caption]'
-- photo: /assets/img/liana-tall.jpg
-  alt: A field worker cutting a liana with a machete
-  caption: '[Your words: caption]'
-- photo: /assets/img/climb.jpg
-  alt: A field worker reaching around a large trunk to measure it
-  caption: '[Your words: caption]'
-- photo: /assets/img/notes.jpg
-  alt: A field worker writing on a data sheet at the base of a large tree
-  caption: '[Your words: caption]'
+  - photo: /assets/img/mahogany.jpg
+    alt: Looking up the trunk of an old mahogany tree
+    caption: A large Mahogany tree in the Belize Maya Forest
+  - photo: /assets/img/liana-tall.jpg
+    alt: A field worker cutting a liana with a machete
+    caption: Establishing a liana cutting experiment in the Belize Maya Forest
+  - photo: /assets/img/climb.jpg
+    alt: A field worker reaching around a large trunk to measure it
+    caption: Measuring the diameter of a large Nargusta
+  - photo: /assets/img/notes.jpg
+    alt: A field worker writing on a data sheet at the base of a large tree
+    caption: Measuring Belize's permanent forest plots
