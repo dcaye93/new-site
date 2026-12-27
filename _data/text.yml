@@ -1,34 +1,32 @@
-# Text at the top of each page, the header logo and the contact line.
 header:
-  tagline: Forest ecology · Belize
-  logo: ''
+  logo: ""
+  tagline: Forestry | Forest ecology | Belize
 home:
   role: Scientific Program Manager, Sustainable Landscapes Program
   place: University of Belize Environmental Research Institute
-  intro: '[Your words: introduce yourself and your research in two or three sentences]'
+  intro: "[Your words: introduce yourself and your research in two or three sentences]"
   photo: /assets/img/portrait.jpg
   photo_alt: Denver Cayetano smiling in an autumn forest
 research:
-  intro: '[Your words: the logic behind the threads, and what ties your research together]'
+  intro: >-
+    [Your words: the logic behind the threads, and what ties your research
+    together]
   steps:
-  - title: Threads
-    text: '[Your words: what a research thread is]'
-  - title: Studies
-    text: '[Your words: how new studies join a thread]'
-  - title: Emerging work
-    text: '[Your words: how a topic becomes a thread]'
-  findings: '[Your words: what the findings table shows]'
-  emerging: '[Your words: what emerging work means]'
+    - title: Threads
+      text: "[Your words: what a research thread is]"
+    - title: Studies
+      text: "[Your words: how new studies join a thread]"
+    - title: Emerging work
+      text: "[Your words: how a topic becomes a thread]"
+  findings: "[Your words: what the findings table shows]"
+  emerging: "[Your words: what emerging work means]"
 publications:
-  intro: '[Your words: introduce your publications]'
+  intro: "[Your words: introduce your publications]"
 evidence:
-  intro: '[Your words: introduce the findings table]'
+  intro: "[Your words: introduce the findings table]"
   note: 1 Gt is one billion tonnes.
 blog:
-  intro: '[Your words: what you will write about]'
-contact:
-  line: I'm open to collaboration, consultancy and visits.
-  about_line: I'm open to collaboration, consultancy and visits.
+  intro: "[Your words: what you will write about]"
 headings:
   updates: Latest updates
   field: From the field
@@ -43,3 +41,6 @@ headings:
   questions_line: What I don't know yet, and where I'd welcome help.
   blog: Field notes
   footer: Let's work together.
+contact:
+  line: I'm open to collaboration, consultancy and visits.
+  about_line: I'm open to collaboration, consultancy and visits.
