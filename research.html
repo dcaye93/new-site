@@ -5,9 +5,14 @@ title: Research
 permalink: /research/
 description: The research threads and emerging topics I am working on.
 ---
-<section class="wrap page-top">
+<section class="wrap hero">
+<div class="grow">
 <h1>{{ site.data.text.headings.research }}</h1>
 <p class="lead">{{ site.data.text.research.intro }}</p>
+</div>
+{% assign top = site.data.text.research %}{% if top.photo and top.photo != "" %}<img class="square" src="{{ top.photo | relative_url }}" alt="{{ top.photo_alt }}">{% endif %}
+</section>
+<section class="wrap">
 <ol class="steps">
 {% for x in site.data.text.research.steps %}<li><strong>{{ x.title }}</strong>{{ x.text }}</li>{% endfor %}
 </ol>
