@@ -61,7 +61,7 @@ research:
   banner_height: 260
 publications:
   title: Publications
-  intro: "[Your words: introduce your publications]"
+  intro: ""
   journal_title: Journal papers
   preprints_title: Preprints
   preprints_line: Not yet peer reviewed.
