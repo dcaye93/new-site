@@ -26,10 +26,15 @@ content:
   - name: photo_alt
     label: What the photo shows
     type: string
+  - name: photo_width
+    label: Photo width, in pixels
+    type: number
+    default: 760
+    description: Normal is 760. Clear the box to go back to normal. On phones the photo shrinks to fit.
   - name: threads
     label: Part of these threads
     type: reference
-    description: Every research thread is listed here, new ones too. Pick two if it belongs to both, and their pages link to each other.
+    description: Pick a thread to show a link to it at the end of the post.
     options:
       collection: threads
       value: '{key}'
@@ -59,6 +64,7 @@ content:
     label: Title
     type: string
     required: true
+    description: For a species name in italics, write <i>Catopsis</i>.
   - name: authors
     label: Authors
     type: string
@@ -73,6 +79,7 @@ content:
     label: Year and month, like 2026-12 (sets the order)
     type: string
     required: true
+    description: 'Four numbers, a dash, two numbers: 2026-03, not 2026-3.'
   - name: kind
     label: Type
     type: select
@@ -82,9 +89,10 @@ content:
       - preprint
     required: true
   - name: doi
-    label: DOI link, starting with https://
+    label: Link to the paper, starting with https://
     type: string
     required: true
+    description: Best is the DOI link, like https://doi.org/10.1111/1365-2745.70101. Any other link works too.
   - name: finding
     label: The finding in one line
     type: text
@@ -110,6 +118,7 @@ content:
   - name: selected
     label: Show on the homepage
     type: boolean
+    description: Works for published articles. Preprints show on the Publications page only.
   - name: short_cite
     label: Short citation for the homepage
     type: string
@@ -120,7 +129,7 @@ content:
   label: Research threads
   type: collection
   path: _threads
-  filename: '{primary}.md'
+  filename: '{fields.key}.md'
   view:
     fields:
     - list_title
@@ -131,7 +140,7 @@ content:
     label: Short key, like soil-carbon
     type: string
     required: true
-    description: One or two lowercase words joined by a hyphen, different for every thread. Papers use it to find their thread, so do not change it later.
+    description: One or two lowercase words joined by a hyphen, different for every thread. It becomes the page's address, and papers use it to find their thread, so do not change it later.
   - name: stage
     label: Stage
     type: select
@@ -140,118 +149,179 @@ content:
       - established
       - emerging
     required: true
+    description: established = a card on the homepage and the Research page. emerging = one line under Emerging work.
   - name: order
     label: Order in the list
     type: number
+    required: true
+    default: 1
+    description: 1 comes first.
   - name: short_title
     label: Short name
     type: string
+    description: One or two words, for links and buttons, like Lianas.
   - name: list_title
     label: Name in lists
     type: string
+    description: A few words, for the cards on the homepage and the Research page.
   - name: title
     label: Page title
     type: string
+    description: The big heading at the top of the page. It can be longer.
   - name: question
     label: The question
     type: text
-  - name: summary
-    label: Homepage summary
+  - name: takeaway
+    label: For managers, in one line (homepage)
     type: text
+    description: Shown on the homepage card. Empty = no line.
   - name: latest
     label: Latest, in one line
     type: string
   - name: with
     label: Collaborators
     type: string
+  - name: banner
+    label: Banner across the top (a wide photo works best)
+    type: image
+  - name: banner_alt
+    label: What the banner shows
+    type: string
+  - name: banner_focus
+    label: Which part of the banner to show, 0 (top) to 100 (bottom)
+    type: number
+    description: Empty = the middle.
   - name: photo
     label: Main photo
     type: image
+    description: On the printed summary, and across the top if there is no banner.
   - name: photo_alt
     label: What the photo shows
     type: string
   - name: thumb
     label: Small photo
     type: image
-  - name: history_title
-    label: Text on the history button
+    description: On the cards on the homepage and the Research page.
+  - name: thumb_width
+    label: Small photo width, in pixels
+    type: number
+    default: 220
+    description: Only changes the Research page. Normal is 220. Clear the box to go back to normal. On phones the photo shrinks to fit.
+  - name: reviewed
+    label: Last reviewed, like December 2026
     type: string
+    description: Change it whenever you have checked that the page is still right.
   - name: in_short
     label: In short
     type: text
-  - name: stats
-    label: Key numbers
+    description: Two or three sentences. Also printed on the one-page summary.
+  - name: managers
+    label: Management implications
+    type: text
+    description: One or two sentences for people who manage forests, or whoever your readers are.
+  - name: points
+    label: 'Management implications: short points'
+    type: object
+    description: Three fit side by side.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: In a few words
+      type: string
+    - name: text
+      label: One line
+      type: string
+  - name: advice_source
+    label: 'Management implications: the paper it comes from, like Putz et al. 2023'
+    type: string
+  - name: advice_link
+    label: 'Management implications: link to that paper'
+    type: string
+    description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
+  - name: claims
+    label: What I've learned so far
+    type: object
+    description: One entry per claim, oldest first. They make the timeline and the one-page summary.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{claim}'
+    fields:
+    - name: when
+      label: Year or years, like 2022 to 2023
+      type: string
+    - name: claim
+      label: What you can say, in one plain sentence
+      type: text
+      required: true
+    - name: text
+      label: Explain it in a sentence or two
+      type: text
+    - name: where
+      label: Where it was tested
+      type: string
+    - name: studies
+      label: The studies behind it
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Study, like Cayetano et al. 2025
+        type: string
+        required: true
+      - name: link
+        label: Link
+        type: string
+        description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
+      - name: state
+        label: State
+        type: select
+        required: true
+        options:
+          values:
+          - published
+          - progress
+      - name: note
+        label: What it adds, in one line
+        type: text
+  - name: growing
+    label: 'Still growing: studies under way without a claim yet'
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{number}'
+        summary: '{name}'
     fields:
-    - name: number
-      label: Number
+    - name: name
+      label: Study
       type: string
-    - name: label
-      label: What it means
-      type: string
-  - name: managers
-    label: What this means in practice (you can change this heading)
-    type: text
-  - name: key_result
-    label: Key result
-    type: object
-    fields:
-    - name: title
-      label: Title
-      type: string
-    - name: text
-      label: Text
+      required: true
+    - name: note
+      label: One line about it
       type: text
-    - name: figure_title
-      label: Figure title
+    - name: link
+      label: Link
       type: string
-    - name: figure_note
-      label: Figure note
-      type: string
-    - name: bars
-      label: Bars
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{label}'
-      fields:
-      - name: label
-        label: Label
-        type: string
-      - name: value
-        label: Value
-        type: string
-      - name: percent_of_width
-        label: Bar length, 0 to 100
-        type: number
-    - name: panels
-      label: Boxes
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{when}'
-      fields:
-      - name: when
-        label: When
-        type: string
-      - name: what
-        label: What
-        type: string
-      - name: note
-        label: Note
-        type: string
-    - name: source
-      label: Source
-      type: string
-    - name: source_link
-      label: Source link
-      type: string
+      description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
+  - name: start_name
+    label: 'New to this topic: the paper to start with'
+    type: string
+  - name: start_link
+    label: 'New to this topic: link'
+    type: string
+    description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
+  - name: start_note
+    label: 'New to this topic: why this one, in one line'
+    type: string
+  - name: covers
+    label: What this page covers, and what it leaves out
+    type: text
   - name: drawing
     label: Drawing for the history
     type: select
@@ -261,6 +331,7 @@ content:
       - rings
       - seedlings
       - dots
+    description: Goes with the history, so only shown while the thread has no claims.
   - name: history
     label: History, newest first
     type: object
@@ -292,9 +363,12 @@ content:
     - name: link
       label: Link
       type: string
+      description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
     - name: link_text
       label: Link text
       type: string
+      description: Empty = Read more.
+    description: Only shown while the thread has no claims.
   - name: meets
     label: Where threads meet
     type: object
@@ -333,19 +407,30 @@ content:
     label: Your name
     type: string
     required: true
+    description: Shown at the top of every page and on the homepage.
+  - name: tagline
+    label: A few words about the site
+    type: string
+    description: Shown by search engines and in the browser tab, next to your name.
   - name: description
     label: One line about the website, for search engines
     type: string
   - name: author
-    label: Contact
+    label: Contact and author name
     type: object
     fields:
     - name: name
-      label: Your name again
+      label: Your name, for search engines
       type: string
+      description: Usually the same as above.
     - name: email
       label: Email
       type: string
+      description: Just the address, like name@example.com. It only opens from the Email me buttons.
+    - name: cite_as
+      label: Your name in author lists, shown in bold
+      type: string
+      description: Empty = your last name.
   - name: links
     label: Links (leave one empty to hide its button)
     type: object
@@ -365,6 +450,7 @@ content:
     - name: cv
       label: CV
       type: string
+      description: A link, or /assets/cv.pdf if the file is on this site.
 - name: text
   label: Homepage, page text and logo
   type: file
@@ -390,28 +476,55 @@ content:
     - name: place
       label: Institution
       type: string
+    - name: quote
+      label: Quote (empty = no quote)
+      type: text
+      description: Without quote marks. The page adds them.
+    - name: quote_by
+      label: Who said it, and when
+      type: string
     - name: intro
       label: Introduction
-      type: text
+      type: rich-text
     - name: photo
       label: Photo
       type: image
     - name: photo_alt
       label: What the photo shows
       type: string
+    - name: photo_width
+      label: Photo width, in pixels
+      type: number
+      default: 380
+      description: Normal is 380. Clear the box to go back to normal. On phones the photo shrinks to fit.
+    - name: managers_label
+      label: Words before the line for managers, on the thread cards
+      type: string
+      default: 'For managers:'
+      description: Empty = the normal words.
+    - name: selected_title
+      label: Heading above the papers
+      type: string
+      default: Selected publications
+      description: Empty = the normal words.
   - name: research
     label: Research page
     type: object
     fields:
     - name: intro
       label: Introduction
-      type: text
+      type: rich-text
     - name: photo
       label: Photo beside the introduction
       type: image
     - name: photo_alt
       label: What the photo shows
       type: string
+    - name: photo_width
+      label: Photo width, in pixels
+      type: number
+      default: 364
+      description: Normal is 364. Clear the box to go back to normal. On phones the photo shrinks to fit.
     - name: steps
       label: The three numbered notes
       type: object
@@ -426,6 +539,7 @@ content:
       - name: text
         label: Text
         type: text
+      description: Made for three. Three fit in one row.
     - name: findings
       label: Line about the findings table
       type: text
@@ -436,9 +550,34 @@ content:
     label: Publications page
     type: object
     fields:
+    - name: title
+      label: Page title
+      type: string
+      default: Publications
+      description: Empty = the normal words.
     - name: intro
       label: Introduction
       type: text
+    - name: journal_title
+      label: 'Heading: journal papers'
+      type: string
+      default: Journal papers
+      description: Empty = the normal words.
+    - name: preprints_title
+      label: 'Heading: preprints'
+      type: string
+      default: Preprints
+      description: Empty = the normal words.
+    - name: preprints_line
+      label: Line under preprints
+      type: string
+      default: Not yet peer reviewed.
+      description: Empty = the normal words.
+    - name: pipeline_title
+      label: 'Heading: work in progress'
+      type: string
+      default: In the pipeline
+      description: Empty = the normal words.
   - name: evidence
     label: Findings page
     type: object
@@ -467,7 +606,10 @@ content:
       label: 'Homepage: field photos'
       type: string
     - name: research
-      label: 'Research page: title'
+      label: 'Homepage and Research page: research threads'
+      type: string
+    - name: threads_line
+      label: 'Homepage: line under that (empty = none)'
       type: string
     - name: established
       label: 'Research page: established threads'
@@ -478,12 +620,35 @@ content:
     - name: evidence
       label: 'Findings page: title'
       type: string
-    - name: managers
-      label: 'Thread page: what this means in practice'
+    - name: what_to_do
+      label: 'Thread page: management implications'
       type: string
+      default: Management implications
+    - name: claims
+      label: 'Thread page: what you have learned'
+      type: string
+      default: What I've learned so far
+    - name: claims_line
+      label: 'Thread page: line under that'
+      type: string
+      default: Claim by claim, from the first study to the latest.
+    - name: growing
+      label: 'Thread page: studies under way'
+      type: string
+      default: Still growing
+    - name: growing_line
+      label: 'Thread page: line under that'
+      type: string
+      default: Studies under way that may become the next claim.
     - name: history
-      label: 'Thread page: history'
+      label: 'Thread page without claims: history'
       type: string
+      description: For a thread with published papers but no claims yet.
+    - name: studies
+      label: 'Thread page without claims or papers: history'
+      type: string
+      default: The studies so far
+      description: For a thread with no published papers yet.
     - name: meets
       label: 'Thread page: link to another thread'
       type: string
@@ -530,7 +695,7 @@ content:
       type: text
     - name: so_far
       label: So far
-      type: text
+      type: rich-text
 - name: findings
   label: Findings table
   type: file
@@ -550,9 +715,11 @@ content:
     - name: topic
       label: Topic
       type: string
+      description: Makes the filter buttons, so spell it the same way every time.
     - name: result
       label: Result
       type: string
+      description: The short, big answer, like 0.8 Gt CO₂ or +230%.
     - name: detail
       label: Detail
       type: string
@@ -562,6 +729,7 @@ content:
     - name: link
       label: Source link
       type: string
+      description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
     - name: status
       label: Status
       type: select
@@ -597,6 +765,11 @@ content:
   type: file
   path: _data/field_photos.yml
   fields:
+  - name: width
+    label: Width of each photo, in pixels
+    type: number
+    default: 269
+    description: Normal is 269. Clear the box to go back to normal. On phones the photo shrinks to fit.
   - name: photos
     label: Photos
     type: object
@@ -614,6 +787,7 @@ content:
     - name: caption
       label: Caption
       type: string
+    description: Four fit in one row on a computer. More start a new row.
 - name: about
   label: About page
   type: file
@@ -622,18 +796,34 @@ content:
   - name: title
     label: Title
     type: string
+  - name: description
+    label: One line about this page, for search engines
+    type: string
   - name: photo
     label: Photo
     type: image
   - name: photo_alt
     label: What the photo shows
     type: string
+  - name: photo_width
+    label: Photo width, in pixels
+    type: number
+    default: 380
+    description: Normal is 380. Clear the box to go back to normal. On phones the photo shrinks to fit.
+  - name: interests_title
+    label: Heading above the research interests
+    type: string
+    default: Research interests
+    description: Empty = the normal words.
   - name: interests
     label: Research interests
     type: string
     list: true
+  - name: photos_title
+    label: Heading above the field photos
+    type: string
   - name: photos
-    label: Two field photos
+    label: Field photos
     type: object
     list:
       collapsible:
@@ -646,6 +836,17 @@ content:
     - name: alt
       label: What the photo shows
       type: string
+    - name: width
+      label: Photo width, in pixels
+      type: number
+      default: 440
+      description: Only for the simple row. Normal is 440. Clear the box to go back to normal. On phones the photo shrinks to fit.
+    description: 'Exactly four make a mosaic: one large, two stacked, one tall. Any other number makes a simple row.'
+  - name: career_title
+    label: Heading above career and education
+    type: string
+    default: Career and education
+    description: Empty = the normal words.
   - name: career
     label: Career and education
     type: object
@@ -677,6 +878,11 @@ content:
     - name: text
       label: Text
       type: text
+    - name: items
+      label: List, one line each
+      type: string
+      list: true
+      description: For things like awards. Use the text, the list, or both.
     - name: links
       label: Links (add as many as you like)
       type: object
@@ -691,9 +897,95 @@ content:
       - name: link
         label: Link
         type: string
+        description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
+  - name: contact_title
+    label: Heading of the contact box
+    type: string
+    default: Get in touch
+    description: Empty = the normal words.
   - name: body
     label: About me text
     type: rich-text
+- name: places
+  label: Map on the About page
+  type: file
+  path: _data/places.yml
+  fields:
+  - name: title
+    label: Heading
+    type: string
+    default: Where I work
+  - name: types
+    label: 'Legend: the types of place'
+    type: object
+    description: Add a type, rename one, or open one to add a place to it.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Type, like Field sites I lead
+      type: string
+      required: true
+    - name: look
+      label: Pin
+      type: select
+      required: true
+      options:
+        values:
+        - value: green
+          label: Green circle
+        - value: ring
+          label: Green ring
+        - value: orange
+          label: Orange circle
+        - value: square
+          label: Red square
+        - value: dotted
+          label: Dotted red ring
+    - name: places
+      label: Places of this type
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: at
+        label: Where, like 17.48, -88.98
+        type: string
+        required: true
+        description: In Google Maps, right-click the spot and click the two numbers at the top to copy them.
+      - name: when
+        label: When
+        type: string
+      - name: text
+        label: Short note
+        type: text
+      - name: thread
+        label: Research thread it links to
+        type: reference
+        options:
+          collection: threads
+          value: '{key}'
+          label: '{list_title}'
+          search: fields.list_title
+      - name: link
+        label: Another link
+        type: string
+        description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/. The contact box: #contact.'
+      - name: link_text
+        label: What that link says
+        type: string
+      - name: zoom
+        label: How close to zoom in, 3 (far) to 12 (close)
+        type: number
+        description: Empty = 9. Use 5 for a whole region.
 settings:
   content:
     merge: true
