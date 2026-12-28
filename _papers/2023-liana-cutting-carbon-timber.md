@@ -17,5 +17,7 @@ threads:
   - lianas
 selected: true
 short_cite: Putz et al. · Forest Ecology and Management
-home_line: "[Your words: one line for the homepage]"
+home_line: >-
+  Liberating future crop trees from their liana loads is a cheap way to increase
+  carbon and timber
 ---
