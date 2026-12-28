@@ -1,37 +1,41 @@
 ---
 layout: default
 ---
-<section class="wrap about">
+<section class="wrap about"{% if page.photo_width and page.photo_width != "" %} style="--w: {{ page.photo_width }}px"{% endif %}>
 <div class="col">
 <div class="about-head">
 <h1>{{ page.title }}</h1>
 </div>
 <div class="prose about-story">{{ content }}</div>
+{% if page.interests.size > 0 %}<div class="card pad small interests"><h2 class="mini-title">{{ page.interests_title | default: "Research interests" }}</h2><p class="tags">{% for i in page.interests %}<span>{{ i }}</span>{% endfor %}</p></div>{% endif %}
 </div>
 <div class="col">
-{% if page.photo and page.photo != "" %}<img class="about-photo" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
+{% if page.photo and page.photo != "" %}<img class="about-photo" fetchpriority="high" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
 <div class="stack about-side">
-<div class="buttons">{% if site.links.cv and site.links.cv != "" %}<a class="btn olive" href="{{ site.links.cv }}">Download CV</a>{% endif %}<a class="btn" href="#contact">Contact me</a></div>
+<div class="buttons">{% if site.links.cv and site.links.cv != "" %}<a class="btn olive small" href="{% include href.html to=site.links.cv %}">Download CV</a>{% endif %}<a class="btn small" href="#contact">Contact me</a></div>
 {% include socials.html %}
-{% if page.interests.size > 0 %}<div class="card pad small"><h2 class="mini-title">Research interests</h2><p class="tags">{% for i in page.interests %}<span>{{ i }}</span>{% endfor %}</p></div>{% endif %}
 </div>
 </div>
 </section>
-{% if page.photos.size > 0 %}<section class="wrap block pair">
-{% for x in page.photos %}<img src="{{ x.photo | relative_url }}" alt="{{ x.alt }}" loading="lazy">{% endfor %}
+{% if page.photos.size > 0 %}<section class="wrap block">
+{% if page.photos_title and page.photos_title != "" %}<div class="heading"><h2>{{ page.photos_title }}</h2></div>{% endif %}
+<div class="{% if page.photos.size == 4 %}mosaic{% else %}field-row{% endif %}">{% for x in page.photos %}<img src="{{ x.photo | relative_url }}" alt="{{ x.alt }}" loading="lazy"{% if x.width and x.width != "" %} style="--w: {{ x.width }}px"{% endif %}>{% endfor %}</div>
 </section>{% endif %}
-<section class="wrap block two">
-<div>
-<h2>Career and education</h2>
-<ul class="career">{% for c in page.career %}<li><b>{{ c.years }}</b><span><strong>{{ c.role }}</strong>{{ c.place }}</span></li>{% endfor %}</ul>
-</div>
+{% include map.html %}
+{% if page.career.size > 0 or page.cards.size > 0 %}<section class="wrap block two">
+{% if page.career.size > 0 %}<div>
+<h2>{{ page.career_title | default: "Career and education" }}</h2>
+<ul class="career path">{% for c in page.career %}<li><b>{{ c.years }}</b><span><strong>{{ c.role }}</strong>{{ c.place }}</span></li>{% endfor %}</ul>
+</div>{% endif %}
 <div class="stack">
-{% for c in page.cards %}<div class="card pad small"><h3>{{ c.title }}</h3>{% if c.text and c.text != "" %}<p>{{ c.text }}</p>{% endif %}{% if c.links.size > 0 %}<ul class="card-links">{% for l in c.links %}<li><a class="go" href="{{ l.link }}">{{ l.text }} →</a></li>{% endfor %}</ul>{% endif %}</div>{% endfor %}
+{% for c in page.cards %}<div class="card pad small side-card"><h2 class="mini-title">{{ c.title }}</h2>{% if c.text and c.text != "" %}<p>{{ c.text }}</p>{% endif %}
+{% if c.items.size > 0 %}<ul class="bits">{% for x in c.items %}{% if x != "" %}<li>{{ x }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if c.links.size > 0 %}<ul class="card-links">{% for l in c.links %}{% if l.link and l.link != "" %}<li><a class="go" href="{% include href.html to=l.link %}">{{ l.text | default: "Read more" }} →</a></li>{% endif %}{% endfor %}</ul>{% endif %}</div>{% endfor %}
 </div>
-</section>
+</section>{% endif %}
 <section class="wrap block" id="contact">
 <div class="tinted contact">
-<div><h2>Get in touch</h2><p class="lead small">{{ site.data.text.contact.about_line }}</p></div>
+<div><h2>{{ page.contact_title | default: "Get in touch" }}</h2><p class="lead small">{{ site.data.text.contact.about_line }}</p></div>
 <div><a class="btn olive" href="mailto:{{ site.author.email }}">Email me</a></div>
 </div>
 </section>

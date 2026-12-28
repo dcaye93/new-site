@@ -3,48 +3,62 @@ layout: default
 ---
 {% assign published = 0 %}{% assign first_year = 9999 %}
 {% for p in site.papers %}{% if p.kind == "article" and p.threads contains page.key %}{% assign published = published | plus: 1 %}{% if p.year < first_year %}{% assign first_year = p.year %}{% endif %}{% endif %}{% endfor %}
-<section class="wrap hero">
-<div class="grow">
+{% assign cover = page.banner | default: page.photo %}{% if cover and cover != "" %}<div class="banner"><img fetchpriority="high" src="{{ cover | relative_url }}" alt="{% if page.banner and page.banner != "" %}{{ page.banner_alt }}{% else %}{{ page.photo_alt }}{% endif %}"{% if page.banner_focus and page.banner_focus != "" %} style="object-position: 50% {{ page.banner_focus }}%"{% endif %}></div>{% endif %}
+<section class="wrap thread-top">
+<div>
 <p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / {{ page.short_title | default: page.title }}</p>
 <h1>{{ page.title }}</h1>
 <p class="lead">{{ page.question }}</p>
 <p class="pills">
 {% if published > 0 %}<span>{{ published }} paper{% if published != 1 %}s{% endif %} since {{ first_year }}</span>{% else %}<span>No published results yet</span>{% endif %}
 {% if page.with and page.with != "" %}<span>With {{ page.with }}</span>{% endif %}
-{% if page.history.size > 0 %}<a href="#history">{{ page.history_title | default: "What changed" }} →</a>{% endif %}
+{% if page.reviewed and page.reviewed != "" %}<span>Last reviewed {{ page.reviewed }}</span>{% endif %}
 </p>
 </div>
-{% if page.photo and page.photo != "" %}<img class="tall" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">{% endif %}
+{% if page.in_short and page.in_short != "" %}<div class="short-box"><p class="eyebrow">In short</p><p>{{ page.in_short }}</p></div>{% endif %}
 </section>
 
-{% if page.in_short and page.in_short != "" %}<section class="wrap">
-<div class="card pad">
-<p class="eyebrow">In short</p>
-<p class="big-text">{{ page.in_short }}</p>
-{% if page.stats.size > 0 %}<div class="stats">{% for s in page.stats %}<div><strong>{{ s.number }}</strong>{{ s.label }}</div>{% endfor %}</div>{% endif %}
-{% if page.managers and page.managers != "" %}<div class="tinted note"><strong>{{ site.data.text.headings.managers }}</strong>{{ page.managers | markdownify }}</div>{% endif %}
+{% assign advice = false %}{% if page.managers and page.managers != "" %}{% assign advice = true %}{% endif %}{% if page.points.size > 0 %}{% assign advice = true %}{% endif %}
+{% if advice %}<section class="wrap"><div class="tinted do">
+<div class="do-head"><h2>{{ site.data.text.headings.what_to_do | default: "Management implications" }}</h2>{% include print-button.html %}</div>
+{% if page.managers and page.managers != "" %}<div class="advice">{{ page.managers | markdownify }}</div>{% endif %}
+{% if page.points.size > 0 %}<ul>{% for x in page.points %}<li><strong>{{ x.title }}</strong>{{ x.text }}</li>{% endfor %}</ul>{% endif %}
+{% if page.advice_source and page.advice_source != "" %}<p class="from">From {% if page.advice_link and page.advice_link != "" %}<a href="{% include href.html to=page.advice_link %}">{{ page.advice_source }}</a>{% else %}{{ page.advice_source }}{% endif %}</p>{% endif %}
+</div></section>{% endif %}
+
+{% if page.claims.size > 0 %}<section class="wrap block" id="claims">
+<div class="heading"><div><h2>{{ site.data.text.headings.claims | default: "What I've learned so far" }}</h2><p class="lead small">{{ site.data.text.headings.claims_line | default: "Claim by claim, from the first study to the latest." }}</p></div><div class="beside"><span class="key"><i class="dot"></i> Published <i class="dot open"></i> In progress</span>{% unless advice %}{% include print-button.html %}{% endunless %}</div></div>
+<div class="growth">
+{% for c in page.claims %}{% assign done = c.studies | where: "state", "published" %}
+<article class="grown">
+<p class="year">{{ c.when }}</p>
+<span class="climb" aria-hidden="true"><i class="stop{% if done.size > 0 %} published{% endif %}"></i></span>
+<div class="card claim">
+<div>
+<h3>{{ c.claim }}</h3>
+{% if c.text and c.text != "" %}<div class="why">{{ c.text | markdownify }}</div>{% endif %}
+{% if c.where and c.where != "" %}<p class="where"><b>Where it was tested:</b> {{ c.where }}</p>{% endif %}
 </div>
+{% if c.studies.size > 0 %}<div class="proof"><h4>Evidence</h4><ul>{% for x in c.studies %}<li><i class="dot{% if x.state != "published" %} open{% endif %}"></i><span>{% if x.link and x.link != "" %}<a href="{% include href.html to=x.link %}">{{ x.name }}</a>{% else %}<b>{{ x.name }}</b>{% endif %}<span class="muted">{% if x.state != "published" %}In progress. {% endif %}{{ x.note }}</span></span></li>{% endfor %}</ul></div>{% endif %}
+</div>
+</article>{% endfor %}
+{% if page.growing.size > 0 %}<article class="grown last">
+<p class="year">Next</p>
+<span class="climb" aria-hidden="true"><i class="stop"></i></span>
+<div class="card claim budding"><div><h3>{{ site.data.text.headings.growing | default: "Still growing" }}</h3><p class="why">{{ site.data.text.headings.growing_line | default: "Studies under way that may become the next claim." }}</p></div>
+<div class="proof"><ul>{% for x in page.growing %}<li><i class="dot open"></i><span>{% if x.link and x.link != "" %}<a href="{% include href.html to=x.link %}">{{ x.name }}</a>{% else %}<b>{{ x.name }}</b>{% endif %}<span class="muted">{{ x.note }}</span></span></li>{% endfor %}</ul></div></div>
+</article>{% endif %}
+</div>
+{% assign starts = false %}{% if page.start_name and page.start_name != "" %}{% assign starts = true %}{% endif %}{% assign covers = false %}{% if page.covers and page.covers != "" %}{% assign covers = true %}{% endif %}
+{% if starts or covers %}<div class="after">
+{% if starts %}<p><strong>New to this topic?</strong> Start with {% if page.start_link and page.start_link != "" %}<a href="{% include href.html to=page.start_link %}">{{ page.start_name }}</a>{% else %}{{ page.start_name }}{% endif %}. {{ page.start_note }}</p>{% endif %}
+{% if covers %}<p><strong>What this covers.</strong> {{ page.covers }}</p>{% endif %}
+</div>{% endif %}
 </section>{% endif %}
 
-{% if page.key_result.title and page.key_result.title != "" %}{% assign k = page.key_result %}
-<section class="wrap block two even">
-<div>
-<p class="eyebrow">Key result</p>
-<h2>{{ k.title }}</h2>
-<div class="lead small">{{ k.text | markdownify }}</div>
-</div>
-{% if k.bars.size > 0 or k.panels.size > 0 %}<figure class="card pad figure">
-<figcaption><strong>{{ k.figure_title }}</strong>{{ k.figure_note }}</figcaption>
-{% if k.bars %}{% for x in k.bars %}<div class="bar"><span>{{ x.label }}</span><span class="track"><span style="width: {{ x.percent_of_width }}%"></span></span><b>{{ x.value }}</b></div>{% endfor %}{% endif %}
-{% if k.panels.size > 0 %}<div class="panels">{% for x in k.panels %}<div>{{ x.when }}<strong>{{ x.what }}</strong>{{ x.note }}</div>{% endfor %}</div>{% endif %}
-{% if k.source and k.source != "" %}<p>Source: {% if k.source_link and k.source_link != "" %}<a href="{{ k.source_link }}">{{ k.source }}</a>{% else %}{{ k.source }}{% endif %}</p>{% endif %}
-</figure>{% endif %}
-</section>
-{% endif %}
-
-{% if page.history.size > 0 %}<section class="wrap block" id="history">
+{% assign claim_count = page.claims.size | plus: 0 %}{% if page.history.size > 0 and claim_count == 0 %}<section class="wrap block" id="history">
 <div class="history">
-<h2>{% if published > 0 %}{{ site.data.text.headings.history }}{% else %}The studies so far{% endif %}</h2>
+<h2>{% if published > 0 %}{{ site.data.text.headings.history }}{% else %}{{ site.data.text.headings.studies | default: "The studies so far" }}{% endif %}</h2>
 {% if page.history.size > 10 %}
 <div class="long-vine{% if page.drawing == "vine" or page.drawing == "rings" or page.drawing == "seedlings" %} is-{{ page.drawing }}{% else %} is-dots{% endif %}" aria-hidden="true">
 {% assign shown_year = "" %}{% for h in page.history reversed %}<span class="{{ h.state }}">{% if page.drawing == "rings" %}<svg viewBox="0 0 40 60"><circle class="on" cx="20" cy="30" r="15"/><circle class="ring" cx="20" cy="30" r="10"/><circle class="ring" cx="20" cy="30" r="5"/></svg>{% elsif page.drawing == "seedlings" %}<svg viewBox="0 0 40 60"><path class="twig" d="M20 60 V26"/><path class="on" d="M20 47 C11 47 5 41 4 33 C13 33 19 39 20 47Z M20 40 C29 40 35 34 36 26 C27 26 21 32 20 40Z M20 27 C15 21 15 13 20 6 C25 13 25 21 20 27Z"/></svg>{% elsif page.drawing != "vine" %}<svg viewBox="0 0 40 60"><circle class="on" cx="20" cy="30" r="8"/></svg>{% else %}<svg viewBox="0 0 40 60" preserveAspectRatio="none"><path class="line" d="{% cycle 'M0 30 C13 25 27 20 40 20', 'M0 20 C13 20 27 25 40 30', 'M0 30 C13 35 27 40 40 40', 'M0 40 C13 40 27 35 40 30' %}"/><path class="on" d="{% cycle 'M20 23 C16 13 22 6 32 4 C34 14 29 21 20 23Z', 'M20 23 C29 25 34 32 32 42 C22 40 16 33 20 23Z', 'M20 37 C16 27 22 20 32 18 C34 28 29 35 20 37Z', 'M20 37 C29 39 34 46 32 56 C22 54 16 47 20 37Z' %}"/></svg>{% endif %}{% if h.when != shown_year %}<b>{{ h.when }}</b>{% endif %}</span>{% assign shown_year = h.when %}
@@ -94,3 +108,5 @@ layout: default
 <ol class="questions{% if asked > 5 %} many{% endif %}">{% for q in page.questions %}{% if q != "" %}<li>{{ q }}</li>{% endif %}{% endfor %}</ol>
 </section>
 {% endif %}
+
+{% if advice or page.claims.size > 0 %}{% include one-page.html %}{% endif %}

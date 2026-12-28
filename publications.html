@@ -6,27 +6,27 @@ permalink: /publications/
 description: Papers, preprints and work in progress.
 ---
 <section class="wrap page-top">
-<h1>Publications</h1>
+<h1>{{ site.data.text.publications.title | default: "Publications" }}</h1>
 <p class="lead">{{ site.data.text.publications.intro }}</p>
 </section>
 {% assign articles = site.papers | where: "kind", "article" | sort: "month" | reverse %}
 {% assign preprints = site.papers | where: "kind", "preprint" | sort: "month" | reverse %}
 {% if articles.size > 0 %}
 <section class="wrap">
-<h2>Journal papers</h2>
+<h2>{{ site.data.text.publications.journal_title | default: "Journal papers" }}</h2>
 <ul class="papers">{% for p in articles %}{% include paper.html %}{% endfor %}</ul>
 </section>
 {% endif %}
 {% if preprints.size > 0 %}
 <section class="wrap block">
-<h2>Preprints</h2>
-<p class="lead small">Not yet peer reviewed.</p>
+<h2>{{ site.data.text.publications.preprints_title | default: "Preprints" }}</h2>
+<p class="lead small">{{ site.data.text.publications.preprints_line | default: "Not yet peer reviewed." }}</p>
 <ul class="papers">{% for p in preprints %}{% include paper.html %}{% endfor %}</ul>
 </section>
 {% endif %}
 {% if site.data.pipeline.items.size > 0 %}
 <section class="wrap block">
-<h2>In the pipeline</h2>
+<h2>{{ site.data.text.publications.pipeline_title | default: "In the pipeline" }}</h2>
 <ul class="papers">{% for p in site.data.pipeline.items %}<li><div class="grow"><h3>{{ p.title }}</h3></div><div class="side"><span class="chip">{{ p.status }}</span><span class="muted">{{ p.topic }}</span></div></li>{% endfor %}</ul>
 </section>
 {% endif %}

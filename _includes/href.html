@@ -1,0 +1,1 @@
+{% assign href_start = include.to | slice: 0 %}{% if include.to contains ":" or href_start == "#" %}{{ include.to }}{% else %}{{ include.to | relative_url }}{% endif %}

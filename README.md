@@ -21,20 +21,36 @@ Sections with nothing in them hide themselves, so start small.
 | A blog post | a file in `_posts` |
 | Emerging topics, findings, pipeline, field photos | the matching file in `_data` |
 | About me text, career, awards | `about.md` |
+| The map on the About page | `_data/places.yml` |
 | Header logo, homepage introduction and the text at the top of each page | `_data/text.yml` |
 | Links, email and site name | `_config.yml` |
 | Colours and fonts | the top of `assets/css/site.css` |
 | Photos | `assets/img` |
+| The small picture in the browser tab | `assets/favicon.svg`, or your own logo in `_data/text.yml` |
 
-The homepage counts papers and threads by itself.
+The homepage shows a card for every established thread by itself.
 
 ## Add a paper
 
-Copy a file in `_papers`, rename it, and change the details. Under `threads`, list the key of each thread it belongs to (the `key` line at the top of the thread's file), or leave it as `[]`. Two threads that share a paper link to each other by themselves. The paper then shows on the Publications page and is counted on the homepage and its thread.
+Copy a file in `_papers`, rename it, and change the details. Under `threads`, list the key of each thread it belongs to (the `key` line at the top of the thread's file), or leave it as `[]`. Two threads that share a paper link to each other by themselves. The paper then shows on the Publications page and is counted on its thread.
 
-## Add a step to a thread
+## Say what a thread shows
 
-Open the thread in `_threads` and add an entry at the top of `history`. Use `published`, `progress` or `next` for `state`.
+Each entry under `claims` is one thing you have learned: the year, the claim, where it was tested and the studies behind it. List them oldest first. They make the timeline on the page. The one-page summary, with its QR code, is made from the same words, so there is nothing extra to write. Studies without a claim yet go under `growing`. Change `reviewed` whenever you have checked the page.
+
+A new thread can start without claims. Until it has some, the page shows `history` instead: add each study at the top, with `published`, `progress` or `next` for `state`.
+
+## Add a place to the map
+
+Open `_data/places.yml`. Each type is a line in the legend, with its places under it. Copy the two numbers for `at` from Google Maps. With no places, the map is hidden. The map pictures come from EOX, free for non-commercial sites with the credit shown on the map.
+
+## Links
+
+A link to another website starts with `https://`. A link to a page on this site starts with `/`, like `/research/lianas/`.
+
+## Change the size of a photo
+
+Every photo has a width in pixels in its form. Leave it empty for the normal size.
 
 ## Write a blog post
 

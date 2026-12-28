@@ -16,11 +16,16 @@ interests:
 - Tropical biodiversity
 - Restoration
 - Forest monitoring
+photos_title: Fieldwork in Belize
 photos:
-- photo: /assets/img/measure-wide.jpg
-  alt: A field worker standing on the buttress of a large tree to measure its trunk
 - photo: /assets/img/canopy.jpg
   alt: Sunlight through the canopy above an old mahogany tree
+- photo: /assets/img/tangle.jpg
+  alt: Woody stems wrapped around a trunk
+- photo: /assets/img/notes.jpg
+  alt: A field worker writing on a data sheet at the base of a large tree
+- photo: /assets/img/liana-tall.jpg
+  alt: A field worker cutting a liana with a machete
 career:
 - years: '2026–now'
   role: Scientific Program Manager, Sustainable Landscapes Program
@@ -45,7 +50,10 @@ career:
   place: University of Belize
 cards:
 - title: Awards
-  text: FRC Outstanding Dissertation Award, University of Florida (2025) · Göttingen Prize for Forest Ecosystem Research, for my MSc thesis (2022) · Honorary Research Associate, University of Oxford (2018–2020)
+  items:
+  - FRC Outstanding Dissertation Award, University of Florida (2025)
+  - Göttingen Prize for Forest Ecosystem Research, for my MSc thesis (2022)
+  - Honorary Research Associate, University of Oxford (2018–2020)
   links:
   - text: Full list in my CV
     link: https://drive.google.com/file/d/15hMQrxY96tfCG5s576NidSGZMKUFiBdq/view?usp=sharing

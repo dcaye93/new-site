@@ -7,7 +7,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if site.data.text.header.logo and site.data.text.header.logo != "" %}<link rel="icon" href="{{ site.data.text.header.logo | relative_url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">{% endif %}
 {% seo %}
+{% assign share = page.banner | default: page.photo | default: site.data.text.home.photo %}{% if share and share != "" %}<meta property="og:image" content="{{ share | absolute_url }}">{% endif %}
 {% feed_meta %}
 </head>
 <body>

@@ -5,7 +5,7 @@
 <span><strong>{{ site.title }}</strong><small>{{ site.data.text.header.tagline }}</small></span>
 </a>
 <div class="menu">{% include menu.html %}</div>
-<details class="phone-menu">
+<details class="phone-menu" onclick="if (event.target.closest('a')) this.open = false">
 <summary>Menu</summary>
 <div class="panel">{% include menu.html %}</div>
 </details>

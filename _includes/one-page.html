@@ -1,0 +1,15 @@
+<section id="sheet" aria-label="One-page summary" hidden data-address="{{ page.url | absolute_url }}">
+<div class="sheet-bar"><button type="button" class="btn small" id="close-sheet">← Back to the page</button><button type="button" class="btn olive small" id="print-sheet">Print or save as PDF</button></div>
+<article class="paper">
+<header><div><p class="who">{{ site.title }}</p><h1>{{ page.title }}</h1><p class="ask">{{ page.question }}</p></div>{% if page.photo and page.photo != "" %}<img src="{{ page.photo | relative_url }}" alt="" loading="lazy">{% endif %}</header>
+{% if page.in_short and page.in_short != "" %}<h2>In short</h2><p class="brief">{{ page.in_short }}</p>{% endif %}
+{% if advice %}<h2>{{ site.data.text.headings.what_to_do | default: "Management implications" }}</h2>{{ page.managers | markdownify }}
+{% if page.points.size > 0 %}<ul class="steps-list">{% for x in page.points %}<li><strong>{{ x.title }}</strong>{{ x.text }}</li>{% endfor %}</ul>{% endif %}
+{% if page.advice_source and page.advice_source != "" %}<p class="muted">From {{ page.advice_source }}</p>{% endif %}{% endif %}
+{% if page.claims.size > 0 %}<h2>{{ site.data.text.headings.claims | default: "What I've learned so far" }}</h2>
+<ul class="says">{% for c in page.claims %}{% assign done = c.studies | where: "state", "published" %}{% assign open = c.studies | where: "state", "progress" %}{% assign done = done.size | plus: 0 %}{% assign open = open.size | plus: 0 %}<li><strong>{{ c.claim }}</strong><span class="muted">{% if c.where and c.where != "" %}Where it was tested: {{ c.where }}. {% endif %}{% if done > 0 %}{{ done }} published stud{% if done == 1 %}y{% else %}ies{% endif %}{% if open > 0 %}, {{ open }} in progress{% endif %}.{% elsif open > 0 %}{{ open }} stud{% if open == 1 %}y{% else %}ies{% endif %} in progress.{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+<footer><div class="qr"></div><div><p><b>Read the full page, with links to every study</b></p><p class="address">{{ page.url | absolute_url | remove: "https://" }}</p>{% if page.reviewed and page.reviewed != "" %}<p>Last reviewed {{ page.reviewed }}</p>{% endif %}</div></footer>
+</article>
+</section>
+<script src="{{ '/assets/js/qrcode.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/one-page.js' | relative_url }}" defer></script>

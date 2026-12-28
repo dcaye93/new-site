@@ -3,5 +3,5 @@
 {% if site.links.orcid and site.links.orcid != "" %}<a href="{{ site.links.orcid }}">ORCID</a>{% endif %}
 {% if site.links.linkedin and site.links.linkedin != "" %}<a href="{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
 {% if site.links.github and site.links.github != "" %}<a href="{{ site.links.github }}">GitHub</a>{% endif %}
-{% unless page.layout == "about" %}{% if site.links.cv and site.links.cv != "" %}<a href="{{ site.links.cv }}">Download CV</a>{% endif %}{% endunless %}
+{% unless page.layout == "about" %}{% if site.links.cv and site.links.cv != "" %}<a href="{% include href.html to=site.links.cv %}">Download CV</a>{% endif %}{% endunless %}
 </p>

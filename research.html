@@ -8,9 +8,9 @@ description: The research threads and emerging topics I am working on.
 <section class="wrap hero">
 <div class="grow">
 <h1>{{ site.data.text.headings.research }}</h1>
-<p class="lead">{{ site.data.text.research.intro }}</p>
+<div class="lead">{{ site.data.text.research.intro | markdownify }}</div>
 </div>
-{% assign top = site.data.text.research %}{% if top.photo and top.photo != "" %}<img class="square" src="{{ top.photo | relative_url }}" alt="{{ top.photo_alt }}">{% endif %}
+{% assign top = site.data.text.research %}{% if top.photo and top.photo != "" %}<img class="square" fetchpriority="high" src="{{ top.photo | relative_url }}" alt="{{ top.photo_alt }}"{% if top.photo_width and top.photo_width != "" %} style="--w: {{ top.photo_width }}px"{% endif %}>{% endif %}
 </section>
 <section class="wrap">
 <ol class="steps">
@@ -24,13 +24,13 @@ description: The research threads and emerging topics I am working on.
 <div class="stack">
 {% for t in established %}
 {% assign published = 0 %}{% for p in site.papers %}{% if p.kind == "article" and p.threads contains t.key %}{% assign published = published | plus: 1 %}{% endif %}{% endfor %}
-{% assign underway = t.history | where: "state", "progress" %}
+{% assign underway = 0 %}{% if t.claims.size > 0 %}{% assign underway = t.growing.size | plus: 0 %}{% assign seen = "|" %}{% for c in t.claims %}{% for x in c.studies %}{% capture mark %}|{{ x.name }}|{% endcapture %}{% if x.state == "progress" %}{% unless seen contains mark %}{% assign underway = underway | plus: 1 %}{% assign seen = seen | append: mark %}{% endunless %}{% endif %}{% endfor %}{% endfor %}{% else %}{% assign steps = t.history | where: "state", "progress" %}{% assign underway = steps.size | plus: 0 %}{% endif %}
 <a class="card row" href="{{ t.url | relative_url }}">
-{% if t.thumb and t.thumb != "" %}<img src="{{ t.thumb | relative_url }}" alt="" loading="lazy">{% endif %}
+{% if t.thumb and t.thumb != "" %}<img src="{{ t.thumb | relative_url }}" alt="" loading="lazy"{% if t.thumb_width and t.thumb_width != "" %} style="--w: {{ t.thumb_width }}px"{% endif %}>{% endif %}
 <span class="grow"><strong class="title">{{ t.list_title | default: t.title }}</strong><span class="muted">{{ t.question }}</span></span>
 <span class="side">
-<span class="muted">{{ published }} paper{% if published != 1 %}s{% endif %}{% if underway.size > 0 %} · {{ underway.size }} underway{% endif %}</span>
-{% assign steps_total = published | plus: underway.size %}{% if steps_total <= 12 %}<span class="dots" aria-hidden="true">{% for i in (1..published) %}<i class="dot"></i>{% endfor %}{% for u in underway %}<i class="dot open"></i>{% endfor %}</span>{% endif %}
+<span class="muted">{{ published }} paper{% if published != 1 %}s{% endif %}{% if underway > 0 %} · {{ underway }} underway{% endif %}</span>
+{% assign steps_total = published | plus: underway %}{% if steps_total <= 12 %}<span class="dots" aria-hidden="true">{% if published > 0 %}{% for i in (1..published) %}<i class="dot"></i>{% endfor %}{% endif %}{% if underway > 0 %}{% for i in (1..underway) %}<i class="dot open"></i>{% endfor %}{% endif %}</span>{% endif %}
 {% if t.latest and t.latest != "" %}<span><b>Latest:</b> {{ t.latest }}</span>{% endif %}
 <span class="go">Open thread →</span>
 </span>
@@ -46,13 +46,9 @@ description: The research threads and emerging topics I am working on.
 <section class="wrap block">
 <h2>{{ site.data.text.headings.emerging }}</h2>
 <p class="lead small">{{ site.data.text.research.emerging }}</p>
-<ul class="topics">
-{% for t in emerging %}
-<li><h3>{{ t.short_title | default: t.list_title }}</h3><p>{{ t.summary }}</p><p class="ink">{{ t.latest }} <a class="go" href="{{ t.url | relative_url }}">See the page →</a></p></li>
-{% endfor %}
-{% for t in site.data.emerging.topics %}
-<li><h3>{{ t.title }}</h3><p>{{ t.question }}</p><div class="ink">{{ t.so_far | markdownify }}</div></li>
-{% endfor %}
-</ul>
+<div class="rows">
+{% for t in emerging %}<details><summary>{{ t.short_title | default: t.list_title }}</summary><div><p>{{ t.question }}</p><p class="muted">{{ t.latest }}</p><a class="go" href="{{ t.url | relative_url }}">See the page →</a></div></details>
+{% endfor %}{% for t in site.data.emerging.topics %}<details><summary>{{ t.title }}</summary><div><p>{{ t.question }}</p><div class="muted">{{ t.so_far | markdownify }}</div></div></details>
+{% endfor %}</div>
 </section>
 {% endif %}

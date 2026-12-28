@@ -1,0 +1,18 @@
+{% assign spots = 0 %}{% for t in site.data.places.types %}{% assign spots = t.places.size | plus: spots %}{% endfor %}
+{% if spots > 0 %}<section class="wrap block" id="map">
+<div class="heading"><h2>{{ site.data.places.title | default: "Where I work" }}</h2>
+<div class="layers" role="group" aria-label="Map style"><button type="button" data-layer="plain" aria-pressed="false">Map</button><button type="button" data-layer="terrain" aria-pressed="false">Terrain</button><button type="button" data-layer="satellite" aria-pressed="true">Satellite</button></div></div>
+<div class="card places">
+<div id="places-map" role="region" aria-label="{{ site.data.places.title | default: "Where I work" }}, map"></div>
+<div class="legend"><h3>Legend</h3><p>Open a type and tap a place to go there. To move the map, tap it once first.</p>
+<div id="legend">{% for t in site.data.places.types %}{% if t.places.size > 0 %}
+<details><summary><i class="pin {{ t.look }}"></i><span>{{ t.name }}</span><small>{{ t.places.size }}</small></summary>
+<ul>{% for p in t.places %}<li><button type="button" data-at="{{ p.at }}" data-zoom="{{ p.zoom }}" data-look="{{ t.look }}">{{ p.name }}</button>
+<div hidden><strong>{{ p.name }}</strong>{% if p.when and p.when != "" %}<small>{{ p.when }}</small>{% endif %}{{ p.text | markdownify }}{% for x in site.threads %}{% if x.key == p.thread %}<a href="{{ x.url | relative_url }}">See the thread: {{ x.short_title | default: x.list_title }} →</a>{% endif %}{% endfor %}{% if p.link and p.link != "" %}<a href="{% include href.html to=p.link %}">{{ p.link_text | default: "Read more" }} →</a>{% endif %}</div></li>
+{% endfor %}</ul></details>{% endif %}{% endfor %}</div>
+<button type="button" class="btn small" id="places-all">Show the whole map</button></div>
+</div>
+</section>
+<link rel="stylesheet" href="{{ '/assets/css/leaflet.css' | relative_url }}">
+<script src="{{ '/assets/js/leaflet.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/map.js' | relative_url }}" defer></script>{% endif %}

@@ -4,38 +4,35 @@ nav: home
 ---
 {% assign articles = site.papers | where: "kind", "article" %}
 {% assign established = site.threads | where: "stage", "established" | sort: "order" %}
-{% assign emerging = site.threads | where: "stage", "emerging" %}
-{% assign topic_count = emerging.size | plus: site.data.emerging.topics.size %}
 <section class="wrap hero">
 <div class="grow">
 <h1 class="name">{{ site.title }}</h1>
 <p class="role">{{ site.data.text.home.role }}<br><span>{{ site.data.text.home.place }}</span></p>
-<p class="lead">{{ site.data.text.home.intro }}</p>
+{% if site.data.text.home.quote and site.data.text.home.quote != "" %}<blockquote class="quote"><p>“{{ site.data.text.home.quote }}”</p>{% if site.data.text.home.quote_by and site.data.text.home.quote_by != "" %}<footer>{{ site.data.text.home.quote_by }}</footer>{% endif %}</blockquote>{% endif %}
+<div class="lead">{{ site.data.text.home.intro | markdownify }}</div>
 <div class="buttons">
 <a class="btn olive" href="{{ '/research/' | relative_url }}">See my research</a>
 <a class="btn" href="{{ '/about/' | relative_url }}">More about me</a>
 </div>
 {% include socials.html %}
 </div>
-<img class="portrait" src="{{ site.data.text.home.photo | relative_url }}" alt="{{ site.data.text.home.photo_alt }}" width="853" height="1066">
+{% if site.data.text.home.photo and site.data.text.home.photo != "" %}<img class="portrait" fetchpriority="high" src="{{ site.data.text.home.photo | relative_url }}" alt="{{ site.data.text.home.photo_alt }}" width="853" height="1066"{% if site.data.text.home.photo_width and site.data.text.home.photo_width != "" %} style="--w: {{ site.data.text.home.photo_width }}px"{% endif %}>{% endif %}
 </section>
 
-<section class="wrap counts">
-<a class="card count" href="{{ '/publications/' | relative_url }}">
-<span class="big">{{ site.papers.size }}</span>
-<span class="grow"><strong>paper{% if site.papers.size != 1 %}s{% endif %}</strong></span>
-<span class="go">See papers →</span>
+{% if established.size > 0 %}<section class="wrap home-threads">
+<div class="heading"><div><h2>{{ site.data.text.headings.research }}</h2>{% if site.data.text.headings.threads_line and site.data.text.headings.threads_line != "" %}<p class="lead small">{{ site.data.text.headings.threads_line }}</p>{% endif %}</div><a class="go" href="{{ '/research/' | relative_url }}">All research →</a></div>
+<div class="thread-cards">
+{% for t in established %}<a class="card thread-card" href="{{ t.url | relative_url }}">
+{% if t.thumb and t.thumb != "" %}<img src="{{ t.thumb | relative_url }}" alt="" loading="lazy">{% endif %}
+<span class="grow"><strong class="title">{{ t.list_title | default: t.title }}</strong><span class="muted">{{ t.question }}</span>{% if t.takeaway and t.takeaway != "" %}<span class="takeaway"><b>{{ site.data.text.home.managers_label | default: "For managers:" }}</b> {{ t.takeaway }}</span>{% endif %}<span class="go">Open thread →</span></span>
 </a>
-<a class="card count" href="{{ '/research/' | relative_url }}">
-<span class="big">{{ established.size }}</span>
-<span class="grow"><strong>research thread{% if established.size != 1 %}s{% endif %}</strong>{% if topic_count > 0 %}<small>plus {{ topic_count }} emerging topic{% if topic_count != 1 %}s{% endif %}</small>{% endif %}</span>
-<span class="go">Explore threads →</span>
-</a>
-</section>
+{% endfor %}</div>
+</section>{% endif %}
 
 {% if site.posts.size > 0 %}{% assign new = site.posts.first %}
 <section class="wrap block">
 <div class="heading"><h2>{{ site.data.text.headings.updates }}</h2><a class="go" href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+<div class="updates{% if site.posts.size > 1 %} pairs{% endif %}">
 <div class="card {% if new.photo and new.photo != "" %}split{% else %}pad{% endif %} update">
 {% if new.photo and new.photo != "" %}<img src="{{ new.photo | relative_url }}" alt="{{ new.photo_alt }}" loading="lazy">{% endif %}
 <div>
@@ -45,10 +42,11 @@ nav: home
 <a class="btn dark" href="{{ new.url | relative_url }}" aria-label="Read more: {{ new.title | escape }}">Read more →</a>
 </div>
 </div>
-{% if site.posts.size > 1 %}<div class="news-row">
-{% for post in site.posts limit: 4 %}{% if post.url != new.url %}<a class="news-item" href="{{ post.url | relative_url }}">{% if post.photo and post.photo != "" %}<img src="{{ post.photo | relative_url }}" alt="" loading="lazy">{% endif %}<span><b>{{ post.date | date: "%b %Y" }}</b>{{ post.title }}</span></a>
+{% if site.posts.size > 1 %}<div class="stack">
+{% for post in site.posts limit: 4 %}{% if post.url != new.url %}<a class="card news-item" href="{{ post.url | relative_url }}">{% if post.photo and post.photo != "" %}<img src="{{ post.photo | relative_url }}" alt="" loading="lazy">{% endif %}<span><b>{{ post.date | date: "%b %Y" }}</b>{{ post.title }}</span></a>
 {% endif %}{% endfor %}
 </div>{% endif %}
+</div>
 </section>
 {% endif %}
 
@@ -56,7 +54,7 @@ nav: home
 {% if selected.size > 0 %}
 <section class="band">
 <div class="wrap">
-<div class="heading"><h2>Selected publications</h2><a class="go" href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+<div class="heading"><h2>{{ site.data.text.home.selected_title | default: "Selected publications" }}</h2><a class="go" href="{{ '/publications/' | relative_url }}">All publications →</a></div>
 {% for p in selected %}
 <a class="line-item" href="{{ p.doi }}">
 <span class="when">{{ p.year }}</span>
@@ -72,8 +70,8 @@ nav: home
 <section class="block">
 <div class="wrap">
 <h2>{{ site.data.text.headings.field }}</h2>
-<div class="shots">
-{% for s in site.data.field_photos.photos limit: 4 %}
+<div class="shots"{% if site.data.field_photos.width and site.data.field_photos.width != "" %} style="--w: {{ site.data.field_photos.width }}px"{% endif %}>
+{% for s in site.data.field_photos.photos %}
 <figure><img src="{{ s.photo | relative_url }}" alt="{{ s.alt }}" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
 {% endfor %}
 </div>

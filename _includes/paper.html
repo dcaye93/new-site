@@ -1,8 +1,8 @@
-<li>
+{% assign me = site.title | split: " " | last %}{% if site.author.cite_as and site.author.cite_as != "" %}{% assign me = site.author.cite_as %}{% endif %}{% capture me_bold %}<strong>{{ me }}</strong>{% endcapture %}<li>
 <span class="when">{{ p.year }}</span>
 <div class="grow">
 <h3>{{ p.title }}</h3>
-<p class="cite">{% if p.authors and p.authors != "" %}{{ p.authors }}. {% endif %}{% if p.journal and p.journal != "" %}<em>{{ p.journal }}</em>. {% endif %}<a href="{{ p.doi }}">{{ p.doi | remove: "https://" }}</a></p>
+<p class="cite">{% if p.authors and p.authors != "" %}{% if me contains " " %}{{ p.authors | replace: me, me_bold }}. {% else %}{% assign words = p.authors | split: " " %}{% for w in words %}{% assign bare = w | remove: "," | remove: "." %}{% if bare == me %}{{ w | replace: me, me_bold }}{% else %}{{ w }}{% endif %}{% if forloop.last %}. {% else %} {% endif %}{% endfor %}{% endif %}{% endif %}{% if p.journal and p.journal != "" %}<em>{{ p.journal }}</em>. {% endif %}<a href="{{ p.doi }}">{{ p.doi | remove: "https://" }}</a></p>
 {% if p.finding and p.finding != "" %}<p class="oneline"><b>In one line:</b> {{ p.finding }}</p>{% endif %}
 </div>
 <div class="side">
