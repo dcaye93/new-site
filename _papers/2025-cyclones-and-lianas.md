@@ -17,5 +17,7 @@ threads:
   - lianas
 selected: true
 short_cite: Cayetano et al. · Journal of Ecology
-home_line: "[Your words: one line for the homepage]"
+home_line: >-
+  Trees with lianas grow more slowly and face a higher risk of mortality than
+  liana-free trees, but this effect is reduced after cyclones.
 ---
