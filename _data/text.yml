@@ -1,27 +1,54 @@
 header:
   logo: ""
   tagline: Forestry | Forest ecology | Conservation Science | Belize
+sizes:
+  name: 100
+  headings: 100
+  intros: 100
+  text: 100
 home:
   role: Scientific Program Manager, Sustainable Landscapes Program
   place: University of Belize Environmental Research Institute
   quote: >-
-    The tropical forest ecologist, to some extent, is still in limbo, or rather in a green hell.
-    According to some fantastic tales, hell would be a place where normal dimensions lack their
-    normal constancy, leaving one in a permanent state of confusion.
+    The tropical forest ecologist, to some extent, is still in limbo, or rather
+    in a green hell. According to some fantastic tales, hell would be a place
+    where normal dimensions lack their normal constancy, leaving one in a
+    permanent state of confusion.
   quote_by: R. A. A. Oldeman (1988)
-  intro: |-
-    I am a Belizean forest ecologist and conservation scientist working at the intersection of tropical forest ecology, disturbance ecology, and sustainable forestry. My research investigates how lianas, hurricanes, and logging shape the structure, carbon dynamics, and biodiversity of Belize's forests. My most recent work looks at how targeted silvicultural interventions like selective liana cutting can benefit timber yields, carbon sequestration, and forest recovery.
+  intro: >-
+    I am a Belizean forest ecologist and conservation scientist working at the
+    intersection of tropical forest ecology, disturbance ecology, and
+    sustainable forestry. My research investigates how lianas, hurricanes, and
+    logging shape the structure, carbon dynamics, and biodiversity of Belize's
+    forests. My most recent work looks at how targeted silvicultural
+    interventions like selective liana cutting can benefit timber yields, carbon
+    sequestration, and forest recovery.
 
-    I'm always happy to connect, whether it's about research collaboration, consultancy on forest ecology or conservation projects, or just talking trees.
+
+    I'm always happy to connect, whether it's about research collaboration,
+    consultancy on forest ecology or conservation projects, or just talking
+    trees.
   photo: /assets/img/portrait.jpg
   photo_alt: Denver Cayetano
+  photo_width: 380
+  managers_label: "For managers:"
+  selected_title: Selected publications
+  banner: /assets/img/IMG_20201109_110853_BURST1.jpg
+  banner_height: 260
 research:
-  intro: |-
-    Thus far, my research has focused on understanding the factors that influence tree growth and survival after disturbance and, more broadly, how we can apply this knowledge to better manage forests.
+  intro: >-
+    Thus far, my research has focused on understanding the factors that
+    influence tree growth and survival after disturbance and, more broadly, how
+    we can apply this knowledge to better manage forests.
 
-    These research threads are an attempt to bring individual papers together into a coherent synthesis that answers a broader question in a way that shows how the evidence has developed across papers, how my understanding has changed with each paper, and what I'm still pondering.
+
+    These research threads are an attempt to bring individual papers together
+    into a coherent synthesis that answers a broader question in a way that
+    shows how the evidence has developed across papers, how my understanding has
+    changed with each paper, and what I'm still pondering.
   photo: /assets/img/IMG_20201110_143219.jpg
   photo_alt: Five people in an autumn forest
+  photo_width: 364
   steps:
     - title: Threads represent broader questions
       text: ""
@@ -31,13 +58,22 @@ research:
       text: ""
   findings: "[Your words: what the findings table shows]"
   emerging: "[Your words: what emerging work means]"
+  banner_height: 260
 publications:
+  title: Publications
   intro: "[Your words: introduce your publications]"
+  journal_title: Journal papers
+  preprints_title: Preprints
+  preprints_line: Not yet peer reviewed.
+  pipeline_title: In the pipeline
+  banner_height: 260
 evidence:
   intro: "[Your words: introduce the findings table]"
   note: 1 Gt is one billion tonnes.
+  banner_height: 260
 blog:
   intro: "[Your words: what you will write about]"
+  banner_height: 260
 headings:
   updates: Latest updates
   field: From the field
@@ -45,7 +81,13 @@ headings:
   established: Established threads
   emerging: Emerging work
   evidence: What the evidence says
+  what_to_do: Management implications
+  claims: What I've learned so far
+  claims_line: Claim by claim, from the first study to the latest.
+  growing: Still growing
+  growing_line: Studies under way that may become the next claim.
   history: How my understanding has changed
+  studies: The studies so far
   meets: Where threads intersect...
   questions: Open questions
   questions_line: Some questions I still want to answer...
