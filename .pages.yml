@@ -406,6 +406,12 @@ content:
     - name: intro
       label: Introduction
       type: text
+    - name: photo
+      label: Photo beside the introduction
+      type: image
+    - name: photo_alt
+      label: What the photo shows
+      type: string
     - name: steps
       label: The three numbered notes
       type: object
