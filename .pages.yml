@@ -31,6 +31,22 @@ content:
     type: number
     default: 760
     description: Normal is 760. Clear the box to go back to normal. On phones the photo shrinks to fit.
+  - name: banner
+    label: Banner across the top (empty = no banner)
+    type: image
+    description: A wide photo works best.
+  - name: banner_alt
+    label: What the banner shows
+    type: string
+  - name: banner_height
+    label: Banner height, in pixels
+    type: number
+    default: 260
+    description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+  - name: banner_focus
+    label: Which part of the banner to show, 0 (top) to 100 (bottom)
+    type: number
+    description: Empty = the middle.
   - name: threads
     label: Part of these threads
     type: reference
@@ -93,9 +109,6 @@ content:
     type: string
     required: true
     description: Best is the DOI link, like https://doi.org/10.1111/1365-2745.70101. Any other link works too.
-  - name: finding
-    label: The finding in one line
-    type: text
   - name: threads
     label: Part of these threads
     type: reference
@@ -184,9 +197,15 @@ content:
   - name: banner
     label: Banner across the top (a wide photo works best)
     type: image
+    description: Empty = the main photo is used instead.
   - name: banner_alt
     label: What the banner shows
     type: string
+  - name: banner_height
+    label: Banner height, in pixels
+    type: number
+    default: 260
+    description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
   - name: banner_focus
     label: Which part of the banner to show, 0 (top) to 100 (bottom)
     type: number
@@ -466,6 +485,27 @@ content:
     - name: tagline
       label: Line under your name
       type: string
+  - name: sizes
+    label: Text sizes (100 = normal)
+    type: object
+    description: For the whole website. 110 is a little bigger, 90 a little smaller. Works from 70 to 160.
+    fields:
+    - name: name
+      label: Your name on the homepage
+      type: number
+      default: 100
+    - name: headings
+      label: Headings
+      type: number
+      default: 100
+    - name: intros
+      label: Introductions at the top of pages
+      type: number
+      default: 100
+    - name: text
+      label: All other text
+      type: number
+      default: 100
   - name: home
     label: Top of the homepage
     type: object
@@ -507,6 +547,22 @@ content:
       type: string
       default: Selected publications
       description: Empty = the normal words.
+    - name: banner
+      label: Banner across the top (empty = no banner)
+      type: image
+      description: A wide photo works best.
+    - name: banner_alt
+      label: What the banner shows
+      type: string
+    - name: banner_height
+      label: Banner height, in pixels
+      type: number
+      default: 260
+      description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+    - name: banner_focus
+      label: Which part of the banner to show, 0 (top) to 100 (bottom)
+      type: number
+      description: Empty = the middle.
   - name: research
     label: Research page
     type: object
@@ -546,6 +602,22 @@ content:
     - name: emerging
       label: Line about emerging work
       type: text
+    - name: banner
+      label: Banner across the top (empty = no banner)
+      type: image
+      description: A wide photo works best.
+    - name: banner_alt
+      label: What the banner shows
+      type: string
+    - name: banner_height
+      label: Banner height, in pixels
+      type: number
+      default: 260
+      description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+    - name: banner_focus
+      label: Which part of the banner to show, 0 (top) to 100 (bottom)
+      type: number
+      description: Empty = the middle.
   - name: publications
     label: Publications page
     type: object
@@ -578,6 +650,22 @@ content:
       type: string
       default: In the pipeline
       description: Empty = the normal words.
+    - name: banner
+      label: Banner across the top (empty = no banner)
+      type: image
+      description: A wide photo works best.
+    - name: banner_alt
+      label: What the banner shows
+      type: string
+    - name: banner_height
+      label: Banner height, in pixels
+      type: number
+      default: 260
+      description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+    - name: banner_focus
+      label: Which part of the banner to show, 0 (top) to 100 (bottom)
+      type: number
+      description: Empty = the middle.
   - name: evidence
     label: Findings page
     type: object
@@ -588,6 +676,22 @@ content:
     - name: note
       label: Note under the table
       type: string
+    - name: banner
+      label: Banner across the top (empty = no banner)
+      type: image
+      description: A wide photo works best.
+    - name: banner_alt
+      label: What the banner shows
+      type: string
+    - name: banner_height
+      label: Banner height, in pixels
+      type: number
+      default: 260
+      description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+    - name: banner_focus
+      label: Which part of the banner to show, 0 (top) to 100 (bottom)
+      type: number
+      description: Empty = the middle.
   - name: blog
     label: Blog page
     type: object
@@ -595,6 +699,22 @@ content:
     - name: intro
       label: Introduction
       type: text
+    - name: banner
+      label: Banner across the top (empty = no banner)
+      type: image
+      description: A wide photo works best.
+    - name: banner_alt
+      label: What the banner shows
+      type: string
+    - name: banner_height
+      label: Banner height, in pixels
+      type: number
+      default: 260
+      description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+    - name: banner_focus
+      label: Which part of the banner to show, 0 (top) to 100 (bottom)
+      type: number
+      description: Empty = the middle.
   - name: headings
     label: Section headings
     type: object
@@ -903,6 +1023,22 @@ content:
     type: string
     default: Get in touch
     description: Empty = the normal words.
+  - name: banner
+    label: Banner across the top (empty = no banner)
+    type: image
+    description: A wide photo works best.
+  - name: banner_alt
+    label: What the banner shows
+    type: string
+  - name: banner_height
+    label: Banner height, in pixels
+    type: number
+    default: 260
+    description: Normal is 260. Bigger is taller. Clear the box to go back to normal. Phones show two thirds of it.
+  - name: banner_focus
+    label: Which part of the banner to show, 0 (top) to 100 (bottom)
+    type: number
+    description: Empty = the middle.
   - name: body
     label: About me text
     type: rich-text
