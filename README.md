@@ -52,6 +52,14 @@ A link to another website starts with `https://`. A link to a page on this site 
 
 Every photo has a width in pixels in its form. Leave it empty for the normal size.
 
+## Change the size of the text
+
+In the "Homepage, page text and logo" form, open "Text sizes". 100 is normal, 110 is a little bigger. It changes the whole website. The printed one-page summary keeps its size, so it still fits on one page.
+
+## Add a banner
+
+Every page can have a photo across the top. The box is in the form for that page, with its height next to it. A thread without a banner uses its main photo.
+
 ## Write a blog post
 
 Add a file to `_posts` named like `2027-01-15-my-title.md`. Copy the layout from `_drafts/example-post.md`. The newest post shows big under "Latest updates" on the homepage, with the next three small below it. With no posts, that section is hidden. The Blog link appears in the menu with the first post.

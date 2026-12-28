@@ -1,0 +1,1 @@
+{% if cover and cover != "" %}<div class="banner"{% if top.banner_height and top.banner_height != "" %} style="--tall: {{ top.banner_height }}px"{% endif %}><img fetchpriority="high" src="{{ cover | relative_url }}" alt="{{ cover_alt }}"{% if top.banner_focus and top.banner_focus != "" %} style="object-position: 50% {{ top.banner_focus }}%"{% endif %}></div>{% endif %}

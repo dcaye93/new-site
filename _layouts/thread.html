@@ -3,7 +3,6 @@ layout: default
 ---
 {% assign published = 0 %}{% assign first_year = 9999 %}
 {% for p in site.papers %}{% if p.kind == "article" and p.threads contains page.key %}{% assign published = published | plus: 1 %}{% if p.year < first_year %}{% assign first_year = p.year %}{% endif %}{% endif %}{% endfor %}
-{% assign cover = page.banner | default: page.photo %}{% if cover and cover != "" %}<div class="banner"><img fetchpriority="high" src="{{ cover | relative_url }}" alt="{% if page.banner and page.banner != "" %}{{ page.banner_alt }}{% else %}{{ page.photo_alt }}{% endif %}"{% if page.banner_focus and page.banner_focus != "" %} style="object-position: 50% {{ page.banner_focus }}%"{% endif %}></div>{% endif %}
 <section class="wrap thread-top">
 <div>
 <p class="eyebrow"><a href="{{ '/research/' | relative_url }}">All research</a> / {{ page.short_title | default: page.title }}</p>

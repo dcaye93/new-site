@@ -9,13 +9,16 @@
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 {% if site.data.text.header.logo and site.data.text.header.logo != "" %}<link rel="icon" href="{{ site.data.text.header.logo | relative_url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">{% endif %}
 {% seo %}
-{% assign share = page.banner | default: page.photo | default: site.data.text.home.photo %}{% if share and share != "" %}<meta property="og:image" content="{{ share | absolute_url }}">{% endif %}
+{% comment %}The banner comes from the page's own form, or from its part of _data/text.yml. Threads without one use their main photo.{% endcomment %}
+{% if page.texts %}{% assign top = site.data.text[page.texts] %}{% else %}{% assign top = page %}{% endif %}{% assign cover = top.banner %}{% assign cover_alt = top.banner_alt %}{% if page.collection == "threads" %}{% if cover == nil or cover == "" %}{% assign cover = page.photo %}{% assign cover_alt = page.photo_alt %}{% endif %}{% endif %}
+{% assign share = cover | default: page.photo | default: site.data.text.home.photo %}{% if share and share != "" %}<meta property="og:image" content="{{ share | absolute_url }}">{% endif %}
 {% feed_meta %}
 </head>
-<body>
+{% assign size = site.data.text.sizes %}<body style="--name: {{ size.name | default: 100 }}; --heads: {{ size.headings | default: 100 }}; --intro: {{ size.intros | default: 100 }}; --text: {{ size.text | default: 100 }}">
 <a class="skip" href="#main">Skip to content</a>
 {% include header.html %}
 <main id="main" tabindex="-1">
+{% include banner.html %}
 {{ content }}
 </main>
 {% include footer.html %}
