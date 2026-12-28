@@ -99,6 +99,7 @@ main:focus { outline: none; }
 .hero img { border-radius: 6px; }
 /* --w is the photo width typed in the forms. The number after it is the normal width. */
 .hero .portrait { width: var(--w, 380px); max-width: 48%; flex-shrink: 0; aspect-ratio: 4 / 5; }
+.hero .portrait { order: 2; }
 .hero .square { width: var(--w, 364px); max-width: 48%; flex-shrink: 0; aspect-ratio: 1; }
 .role { margin-top: 16px; font-size: calc(18px * var(--text-size)); }
 .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 24px; font-size: calc(15px * var(--text-size)); }
@@ -420,6 +421,14 @@ body.sheet-open > *:not(main), body.sheet-open main > *:not(#sheet) { display: n
 .rows summary::after { content: ''; flex: none; width: 9px; height: 9px; border: solid var(--olive); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .rows details[open] summary::after { transform: rotate(225deg); }
 .rows details > div { padding: 0 22px 18px; }
+
+/* Homepage with a banner: the photo sits over the banner's edge, and the text wraps around the photo */
+@media (min-width: 861px) {
+  .hero.over { display: flow-root; padding-top: 44px; }
+  .over .portrait { float: right; position: relative; margin: calc(-44px - min(130px, var(--tall, 260px) * .5)) 0 20px 56px; border: 6px solid #fff; border-radius: 10px; }
+  .over .quote { display: flow-root; }
+  .over .quote, .over .lead { max-width: none; }
+}
 
 /* Smaller laptops and tablets held sideways */
 @media (max-width: 1100px) { .thread-cards, .updates.pairs { grid-template-columns: minmax(0, 1fr); } }
