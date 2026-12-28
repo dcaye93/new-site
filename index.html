@@ -5,7 +5,8 @@ nav: home
 ---
 {% assign articles = site.papers | where: "kind", "article" %}
 {% assign established = site.threads | where: "stage", "established" | sort: "order" %}
-<section class="wrap hero">
+{% assign home = site.data.text.home %}<section class="wrap hero{% if home.banner and home.banner != "" %} over{% endif %}"{% if home.banner_height and home.banner_height != "" %} style="--tall: {{ home.banner_height }}px"{% endif %}>
+{% if site.data.text.home.photo and site.data.text.home.photo != "" %}<img class="portrait" fetchpriority="high" src="{{ site.data.text.home.photo | relative_url }}" alt="{{ site.data.text.home.photo_alt }}" width="853" height="1066"{% if site.data.text.home.photo_width and site.data.text.home.photo_width != "" %} style="--w: {{ site.data.text.home.photo_width }}px"{% endif %}>{% endif %}
 <div class="grow">
 <h1 class="name">{{ site.title }}</h1>
 <p class="role">{{ site.data.text.home.role }}<br><span>{{ site.data.text.home.place }}</span></p>
@@ -17,7 +18,6 @@ nav: home
 </div>
 {% include socials.html %}
 </div>
-{% if site.data.text.home.photo and site.data.text.home.photo != "" %}<img class="portrait" fetchpriority="high" src="{{ site.data.text.home.photo | relative_url }}" alt="{{ site.data.text.home.photo_alt }}" width="853" height="1066"{% if site.data.text.home.photo_width and site.data.text.home.photo_width != "" %} style="--w: {{ site.data.text.home.photo_width }}px"{% endif %}>{% endif %}
 </section>
 
 {% if established.size > 0 %}<section class="wrap home-threads">
