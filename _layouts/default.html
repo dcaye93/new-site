@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if site.data.text.header.logo and site.data.text.header.logo != "" %}<link rel="icon" href="{{ site.data.text.header.logo | relative_url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">{% endif %}
 {% seo %}
 {% comment %}The banner comes from the page's own form, or from its part of _data/text.yml. Threads without one use their main photo.{% endcomment %}

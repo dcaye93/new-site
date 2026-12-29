@@ -33,9 +33,3 @@ layout: default
 {% if c.links.size > 0 %}<ul class="card-links">{% for l in c.links %}{% if l.link and l.link != "" %}<li><a class="go" href="{% include href.html to=l.link %}">{{ l.text | default: "Read more" }} →</a></li>{% endif %}{% endfor %}</ul>{% endif %}</div>{% endfor %}
 </div>
 </section>{% endif %}
-<section class="wrap block" id="contact">
-<div class="tinted contact">
-<div><h2>{{ page.contact_title | default: "Get in touch" }}</h2><p class="lead small">{{ site.data.text.contact.about_line }}</p></div>
-<div><a class="btn olive" href="mailto:{{ site.author.email }}">Email me</a></div>
-</div>
-</section>

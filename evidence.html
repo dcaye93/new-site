@@ -34,4 +34,4 @@ description: The main findings in one table, each linked to its source.
 </div>
 {% if site.data.text.evidence.note and site.data.text.evidence.note != "" %}<p class="muted">{{ site.data.text.evidence.note }}</p>{% endif %}
 </section>
-<script src="{{ '/assets/js/evidence.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/evidence.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
