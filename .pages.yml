@@ -791,9 +791,6 @@ content:
     - name: line
       label: Line at the bottom of every page
       type: text
-    - name: about_line
-      label: Line in the Get in touch box
-      type: text
 - name: emerging
   label: Emerging topics
   type: file
@@ -1018,11 +1015,6 @@ content:
         label: Link
         type: string
         description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/.'
-  - name: contact_title
-    label: Heading of the contact box
-    type: string
-    default: Get in touch
-    description: Empty = the normal words.
   - name: banner
     label: Banner across the top (empty = no banner)
     type: image
@@ -1114,7 +1106,7 @@ content:
       - name: link
         label: Another link
         type: string
-        description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/. The contact box: #contact.'
+        description: 'Another website: start with https://. A page on this site: start with /, like /research/lianas/. The contact part at the bottom of every page: #contact.'
       - name: link_text
         label: What that link says
         type: string
