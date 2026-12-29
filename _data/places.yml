@@ -1,67 +1,64 @@
-# The map on the About page. Each type is a line in the legend, with its places under it.
 title: Where I work
 types:
-- name: Field sites I lead
-  look: green
-  places:
-  - name: Belize Maya Forest
-    at: '17.48, -88.98'
-    when: Since 2017
-    text: Where I study lianas, logging and what happens to trees when lianas are cut.
-    thread: lianas
-  - name: Upper Mopan and Belize River
-    at: '17.05, -89.10'
-    when: '2026'
-    text: Cattle farms where trees and pasture share the same land.
-  - name: Deep River Forest Reserve
-    at: '16.60, -88.65'
-    when: '2026'
-    text: Tree transects across three habitats.
-- name: Collaborations
-  look: ring
-  places:
-  - name: Ordway-Swisher, Florida
-    at: '29.69, -81.99'
-    when: 2022 to 2025
-    text: Longleaf pine savanna, during my PhD at the University of Florida.
-    thread: tree-health
-  - name: Dry Chaco, Paraguay
-    at: '-22.00, -60.60'
-    when: In progress
-    text: Following forest loss and fire from satellite images, with colleagues.
-    zoom: 7
-- name: Where I've studied or worked
-  look: orange
-  places:
-  - name: Belmopan
-    at: '17.25, -88.77'
-    when: 2016 to 2020, and now
-    text: Home of the University of Belize Environmental Research Institute, where I work.
-  - name: Göttingen
-    at: '51.54, 9.94'
-    when: 2019 to 2021
-    text: Where I did my MSc in forest sciences and forest ecology.
-- name: Forests I've worked in
-  look: square
-  places:
-  - name: Groner Holz, Germany
-    at: '51.505, 9.865'
-    when: 2019 to 2021
-    text: A beech forest owned by the community of Grone. I helped write its management plan as a student.
-- name: Places I'd like to work
-  look: dotted
-  places:
-  - name: Brazil
-    at: '-4.50, -60.50'
-    when: Not yet
-    text: I would love to work in these forests. If you work here, get in touch.
-    link: '#contact'
-    link_text: Get in touch
-    zoom: 5
-  - name: Australia
-    at: '-17.40, 145.60'
-    when: Not yet
-    text: I would love to work in these forests. If you work here, get in touch.
-    link: '#contact'
-    link_text: Get in touch
-    zoom: 5
+  - name: Field sites I lead
+    look: green
+    places:
+      - name: Belize Maya Forest
+        at: 17.48, -88.98
+        when: Since 2017
+        text: >-
+          Where I study lianas, logging and what happens to trees when lianas
+          are cut.
+        thread: lianas
+  - name: Collaborations
+    look: ring
+    places:
+      - name: Ordway-Swisher, Florida
+        at: 29.69, -81.99
+        when: 2022 to 2025
+        text: Longleaf pine savanna, during my PhD at the University of Florida.
+        thread: tree-health
+      - name: Dry Chaco, Paraguay
+        at: -22.00, -60.60
+        when: In progress
+        text: Following forest loss and fire from satellite images, with colleagues.
+        zoom: 7
+  - name: Where I've studied or worked
+    look: orange
+    places:
+      - name: Belmopan
+        at: 17.25, -88.77
+        when: 2016 to 2020, and now
+        text: >-
+          Home of the University of Belize Environmental Research Institute,
+          where I work.
+      - name: Göttingen
+        at: 51.54, 9.94
+        when: 2019 to 2021
+        text: Where I did my MSc in forest sciences and forest ecology.
+  - name: Forests I've worked in
+    look: square
+    places:
+      - name: Groner Holz, Germany
+        at: 51.505, 9.865
+        when: 2019 to 2021
+        text: >-
+          A beech forest owned by the community of Grone. I helped write its
+          management plan as a student.
+  - name: Places I'd like to work
+    look: dotted
+    places:
+      - name: Brazil
+        at: -4.50, -60.50
+        when: Not yet
+        text: I would love to work in these forests. If you work here, get in touch.
+        link: "#contact"
+        link_text: Get in touch
+        zoom: 5
+      - name: Australia
+        at: -17.40, 145.60
+        when: Not yet
+        text: I would love to work in these forests. If you work here, get in touch.
+        link: "#contact"
+        link_text: Get in touch
+        zoom: 5
