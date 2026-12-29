@@ -3,8 +3,8 @@ key: tree-health
 stage: established
 order: 2
 short_title: Tree health
-list_title: Tree health, neighbours and growth
-title: Tree health, neighbours and growth
+list_title: Tree health, neighbors and growth
+title: Tree health, neighbors and growth
 question: How does the health of a tree and its neighbors influence how it grows?
 takeaway: >-
   Damage that does not kill a tree can still slow its growth, so tree health
@@ -51,18 +51,28 @@ claims:
         state: published
         note: "[Your words: what this study adds]"
   - when: "2026"
-    claim: "[Your words: something you can say about health and growth]"
-    text: "[Your words: explain it in a sentence or two]"
-    where: "[Your words: where it was tested]"
+    claim: >-
+      Damage can slow tree growth but how much depend on the species and type of
+      damage
+    text: >-
+      Trees with crown damage grew more slowly, and the effect depends on the
+      number and type of damage.
+    where: >-
+      Four large ForestGeo plots in Massachusetts, Virginia, Maryland and
+      Florida
     studies:
       - name: Rocha et al. 2026
         link: https://doi.org/10.1016/j.foreco.2026.124157
         state: published
-        note: "[Your words: what this study adds]"
+        note: >-
+          Followed over 37,000 trees. In a smaller, shaded tree, growth fell by
+          3.7% with crown damage alone and 6.1% with combined damage. 
       - name: Bowers et al. 2026
         link: https://doi.org/10.1139/cjfr-2026-0268
         state: published
-        note: "[Your words: what this study adds]"
+        note: >-
+          Followed 6405 trees and 15 health conditions. Turkey oak grows less
+          with damage and leaf loss, but longleaf pine does not. 
   - when: "2026"
     claim: "[Your words: something you can say about spotting decline]"
     text: "[Your words: explain it in a sentence or two]"
