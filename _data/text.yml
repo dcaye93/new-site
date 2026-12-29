@@ -31,7 +31,7 @@ home:
   photo: /assets/img/portrait.jpg
   photo_alt: Denver Cayetano
   photo_width: 380
-  managers_label: "For managers:"
+  managers_label: "Why it matters:"
   selected_title: Selected publications
   banner: /assets/img/IMG_20201109_110853_BURST1.jpg
   banner_height: 260
@@ -94,5 +94,5 @@ headings:
   blog: Field notes
   footer: Let's work together.
 contact:
-  line: I'm open to collaboration, consultancy and visits.
   about_line: I'm open to collaboration, consultancy and visits.
+  line: I'm open to collaboration, consultancy and visits.
