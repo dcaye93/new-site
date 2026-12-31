@@ -21,8 +21,19 @@ types:
       - name: Dry Chaco, Paraguay
         at: -22.00, -60.60
         when: In progress
-        text: Following forest loss and fire from satellite images, with colleagues.
+        text: >-
+          Following forest loss and fire from satellite imagery using MapBiomas
+          data, Paraguay.
         zoom: 7
+      - name: Jambi, Indonesia
+        at: -1.95, 103.25
+        when: 2019–2021
+        text: >-
+          Used data from the University of Göttingen's EFForTS Biodiversity
+          Enrichment Experiment in Sumatra's oil-palm landscape for my MSc
+          thesis on tree-island effects on biodiversity restoration.
+        link: https://www.uni-goettingen.de/en/412084.html
+        link_text: EFForTS-BEE project page
   - name: Where I've studied or worked
     look: orange
     places:
