@@ -26,16 +26,26 @@ types:
   - name: Where I've studied or worked
     look: orange
     places:
-      - name: Belmopan
+      - name: Belmopan, Belize
         at: 17.25, -88.77
         when: 2016 to 2020, and now
         text: >-
           Home of the University of Belize Environmental Research Institute,
-          where I work.
-      - name: Göttingen
+          where I currently work. I also did my undergraduate degrees in Natural
+          Resources Management at the University of Belize. 
+      - name: Göttingen, Germany
         at: 51.54, 9.94
         when: 2019 to 2021
-        text: Where I did my MSc in forest sciences and forest ecology.
+        text: >-
+          Where I did my MSc in Forest Sciences and Forest Ecology at the
+          University of Göttingen.
+      - name: Gainesville, Florida
+        at: 29.64, -82.35
+        when: 2022–2025
+        text: >-
+          PhD in Forest Resources and Conservation at the University of Florida,
+          studying liana–tree interactions and tropical forest disturbance.
+        thread: tree-health
   - name: Forests I've worked in
     look: square
     places:
@@ -44,7 +54,33 @@ types:
         when: 2019 to 2021
         text: >-
           A beech forest owned by the community of Grone. I helped write its
-          management plan as a student.
+          management plan.
+      - name: Ordway-Swisher Biological Station, USA
+        at: 29.69, -81.99
+        when: 2022–2025
+        text: >-
+          Xeric longleaf pine–oak savanna (ForestGEO plot), where I supported
+          research on oak facilitation, tree-neighborhood dynamics, and savanna
+          oak decline. Conducted tree censuses, tree mortality surveys, and
+          seedling surveys. 
+        link: https://ordway-swisher.ufl.edu/
+        link_text: Ordway-Swisher Biological Station
+      - name: Belize Maya Forest, Belize
+        at: 17.61, -88.95
+        when: since 2014
+        text: >-
+          Lowland tropical forest (formerly the Yalbac and Laguna Seca
+          properties) where I did my undergraduate thesis focusing on
+          identifying factors influencing the success of outplanted Big Leaf
+          Mahogany seedlings, the regeneration of Big Leaf Mahogany after
+          reduced-impact logging, and now lead a selective liana-cutting
+          experiment tracking timber yields and carbon sequestration.
+        link: https://www.nature.org/en-us/what-we-do/our-insights/perspectives/science-conservation-community-belize-maya-forest/
+        link_text: Read the TNC feature
+      - name: Rio Bravo Conservation & Management Area, Belize
+        at: 17.75, -88.83
+        when: 2016-2019
+        text: ""
   - name: Places I'd like to work
     look: dotted
     places:
