@@ -23,8 +23,8 @@ photos:
   - photo: /assets/img/canopy.jpg
     alt: Sunlight through the canopy above an old mahogany tree
     width: 440
-  - photo: /assets/img/climb.jpg
-    alt: Stranglers fig clinging to a large Mahogany tree in the Belize Maya Forest
+  - photo: /assets/img/measuring-large-tree.jpg
+    alt: "Measuring the growth response of trees to liana cutting. "
     width: 440
   - photo: /assets/img/climb.jpg
     alt: >-
