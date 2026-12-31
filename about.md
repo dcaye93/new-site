@@ -26,10 +26,8 @@ photos:
   - photo: /assets/img/measuring-large-tree.jpg
     alt: "Measuring the growth response of trees to liana cutting. "
     width: 440
-  - photo: /assets/img/climb.jpg
-    alt: >-
-      Plot inventory in the Chiquibul Forest for Belize's Forest Management
-      Network
+  - photo: /assets/img/forest-light.jpg
+    alt: Early morning in the Deep River Forest Reserve
     width: 440
   - photo: /assets/img/coring-fallen-log.jpg
     alt: Checking the quality of fallen timber trees
