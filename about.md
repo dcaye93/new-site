@@ -31,8 +31,8 @@ photos:
       Plot inventory in the Chiquibul Forest for Belize's Forest Management
       Network
     width: 440
-  - photo: /assets/img/liana-tall.jpg
-    alt: Establishing a liana cutting experiment in the Belize Maya Forest
+  - photo: /assets/img/coring-fallen-log.jpg
+    alt: Checking the quality of fallen timber trees
     width: 440
 career_title: Career and education
 career:
