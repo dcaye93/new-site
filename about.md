@@ -20,8 +20,8 @@ interests:
   - Restoration
 photos_title: Photos from the field
 photos:
-  - photo: /assets/img/canopy.jpg
-    alt: Sunlight through the canopy above an old mahogany tree
+  - photo: /assets/img/litter-trap-team.jpg
+    alt: Collecting litter
     width: 440
   - photo: /assets/img/measuring-large-tree.jpg
     alt: "Measuring the growth response of trees to liana cutting. "
