@@ -34,7 +34,7 @@ home:
   managers_label: "Why it matters:"
   selected_title: Selected publications
   banner: /assets/img/IMG_20201109_110853_BURST1.jpg
-  banner_height: 260
+  banner_height: 250
 research:
   intro: >-
     Thus far, my research has focused on understanding the factors that
