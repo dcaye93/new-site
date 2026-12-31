@@ -2,6 +2,7 @@
 layout: about
 nav: about
 permalink: /about/
+contact_title: Get in touch
 title: About me
 description: About me, my career and how to get in touch.
 photo: /assets/img/face.jpg
@@ -22,10 +23,10 @@ photos:
   - photo: /assets/img/canopy.jpg
     alt: Sunlight through the canopy above an old mahogany tree
     width: 440
-  - photo: /assets/img/tangle.jpg
+  - photo: /assets/img/climb.jpg
     alt: Stranglers fig clinging to a large Mahogany tree in the Belize Maya Forest
     width: 440
-  - photo: /assets/img/notes.jpg
+  - photo: /assets/img/climb.jpg
     alt: >-
       Plot inventory in the Chiquibul Forest for Belize's Forest Management
       Network
@@ -95,7 +96,6 @@ cards:
     links:
       - text: The Nature Conservancy, liana cutting in the Belize Maya Forest
         link: https://www.nature.org/en-us/what-we-do/our-insights/perspectives/science-conservation-community-belize-maya-forest/
-contact_title: Get in touch
 banner_height: 260
 ---
 I am a Belizean forest ecologist and conservation scientist working at the intersection of tropical forest ecology, disturbance ecology, and sustainable forestry. My research investigates how lianas, hurricanes, and logging shape the structure, carbon dynamics, and biodiversity of Belize’s forests. My most recent work looks at how targeted silvicultural interventions like selective liana cutting can benefit timber yields, carbon sequestration, and forest recovery.
