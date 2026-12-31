@@ -80,7 +80,35 @@ types:
       - name: Rio Bravo Conservation & Management Area, Belize
         at: 17.75, -88.83
         when: 2016-2019
-        text: ""
+        text: >-
+          One site where I monitored carbon cycling and allocation as part of
+          the Global Ecosystem Monitoring Network. 
+        link: https://pfbelize.org/conservation/
+        link_text: Programme for Belize
+      - name: Chiquibul Forest Reserve, Belize
+        at: 16.73, -88.99
+        when: 2016-2019
+        text: >-
+          One site where I monitored carbon cycling and allocation as part of
+          the Global Ecosystem Monitoring Network. 
+        link: https://fcdbelize.org/
+        link_text: Friends for Conservation and Development
+      - name: Mountain Pine Ridge Forest Reserve, Belize
+        at: 16.93, -88.85
+        when: 2016-2019
+        text: >-
+          One site where I monitored carbon cycling and allocation as part of
+          the Global Ecosystem Monitoring Network. 
+      - name: Harvard Forest, USA
+        at: 42.54, -72.17
+        when: "2024"
+        text: >-
+          Temperate broadleaf–hemlock forest (35-ha ForestGEO plot) in
+          Petersham, Massachusetts, where I conducted tree health, mortality,
+          and growth assessments as part of our eastern US ForestGEO research.
+        thread: tree-health
+        link: https://harvardforest.fas.harvard.edu/research/research-topics/biodiversity-studies/forestgeo-plot/
+        link_text: Harvard Forest ForestGEO Plot
   - name: Places I'd like to work
     look: dotted
     places:
